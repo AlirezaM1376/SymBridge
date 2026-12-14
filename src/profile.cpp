@@ -18,10 +18,12 @@ static void SetDefaults(TGameProfile& aP)
     aP.iMatchCodeSize = 0;
     aP.iLinkReport = 0;
 	aP.iKeysPlain = 0;
+	aP.iLeadSite = 0;
 	aP.iAutoCmd = 0;
     aP.iStopStateTls = 0x60;
     aP.iStopStateField = 0x20;
     aP.iStopStateValue = 3;
+	aP.iBelleFixes = -1; // new exper
     HostConfig_PrefsUnset(aP.iPrefs);
     }
 
@@ -99,6 +101,11 @@ static TInt ApplyFile(RFs& aFs, const TDesC& aPath, TGameProfile& aP, THostLog& 
             ok = CfgText_ParseNumber(value, n) && (n == 0 || n == 1);
             if (ok) { aP.iKeysPlain = n; }
             }
+		else if (name.CompareF(_L8("lead_site")) == 0)
+            {
+            ok = CfgText_ParseNumber(value, n) && n >= 0 && n <= 0xFFFFF;
+            if (ok) { aP.iLeadSite = n; }
+            }
 		else if (name.CompareF(_L8("auto_cmd")) == 0)
             {
             ok = CfgText_ParseNumber(value, n) && n >= 0 && n <= 65535;
@@ -108,6 +115,11 @@ static TInt ApplyFile(RFs& aFs, const TDesC& aPath, TGameProfile& aP, THostLog& 
             {
             ok = CfgText_ParseNumber(value, n);
             if (ok) { aP.iStopStateValue = n; }
+            }
+		else if (name.CompareF(_L8("belle_fixes")) == 0)
+            {
+            ok = CfgText_ParseNumber(value, n) && (n == 0 || n == 1);
+            if (ok) { aP.iBelleFixes = n; }
             }
         else
             {
@@ -169,6 +181,6 @@ void Profile_Load(RFs& aFs, TUint32 aUid3, TInt aCodeSize, TGameProfile& aP, THo
               aP.iScreenW, aP.iScreenH, aP.iDisplayMode, aP.iStackMin, aP.iHighPriorityAs, aP.iLinkReport);
     aLog.Logf(_L8("profile: exit trick tls=%x field=%x value=%d (tls 0 = off)"),
               aP.iStopStateTls, aP.iStopStateField, aP.iStopStateValue);
-    aLog.Logf(_L8("profile: overrides show_fps=%d max_fps=%d softkeys=%d/%d (%d = not set)"),
-              aP.iPrefs.iShowFps, aP.iPrefs.iMaxFps, aP.iPrefs.iSoftLeftCmd, aP.iPrefs.iSoftRightCmd, KPrefUnset);
+    aLog.Logf(_L8("profile: overrides show_fps=%d max_fps=%d softkeys=%d/%d belle_fixes=%d (%d = not set)"),
+              aP.iPrefs.iShowFps, aP.iPrefs.iMaxFps, aP.iPrefs.iSoftLeftCmd, aP.iPrefs.iSoftRightCmd, aP.iBelleFixes, KPrefUnset);
     }

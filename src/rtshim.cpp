@@ -359,6 +359,132 @@ static void ShimDesNumInt(TDes16* aDes, TInt aVal)
     aDes->Num((TInt64)aVal);
     }
 
+static TUint64 ShimAtan(TUint32 aHi, TUint32 aLo) 
+    { 
+    
+	TReal64 r = 0.0;
+	const TReal64 x = OldToDouble(aHi, aLo);
+	Math::ATan(r, x);
+	return DoubleToOld(r);
+    }
+
+static TUint64 ShimSqrt(TUint32 aHi, TUint32 aLo) 
+    { 
+    
+	TReal64 r = 0.0;
+	const TReal64 x = OldToDouble(aHi, aLo);
+	Math::Sqrt(r, x);
+	return DoubleToOld(r);
+    }
+
+static TUint32 ShimAddsf3(TUint32 aA, TUint32 aB)                       // euser 1455
+    {
+    return FloatToBits(BitsToFloat(aA) + BitsToFloat(aB));
+    }
+
+static TUint32 ShimFloatsisf(TInt aV)                                   // euser 1529
+    {
+    return FloatToBits((TReal32)aV);
+    }
+
+// euser 1535: __gtsf2 -- single-precision counterpart to ShimGtdf2 (euser 1534).
+// Returns > 0 if a > b, 0 if a == b, < 0 if a < b or either operand is NaN
+// (so both `result > 0` and `result >= 0` evaluate to false on NaN).
+static TInt ShimGtsf2(TUint32 aA, TUint32 aB)
+    {
+    const TReal32 a = BitsToFloat(aA);
+    const TReal32 b = BitsToFloat(aB);
+    if (a != a || b != b)
+        {
+        return -1;
+        }
+    return (a > b) ? 1 : ((a < b) ? -1 : 0);
+    }
+
+// __subsf3: float - float
+static TUint32 ShimSubsf3(TUint32 aA, TUint32 aB)
+    {
+    return FloatToBits(BitsToFloat(aA) - BitsToFloat(aB));
+    }
+
+// __negsf2: -float
+static TUint32 ShimNegsf2(TUint32 aA)
+    {
+    return FloatToBits(-BitsToFloat(aA));
+    }
+
+// __extendsfdf2: float -> double (old word order: r0 = hi, r1 = lo)
+static TUint64 ShimExtendsfdf2(TUint32 aA)
+    {
+    return DoubleToOld((TReal64)BitsToFloat(aA));
+    }
+
+// __truncdfsf2: double (old word order: r0 = hi, r1 = lo) -> float
+static TUint32 ShimTruncdfsf2(TUint32 aHi, TUint32 aLo)
+    {
+    return FloatToBits((TReal32)OldToDouble(aHi, aLo));
+    }
+
+// __eqsf2: returns 0 only when a == b; NaN returns non-zero (same contract as ShimNesf2)
+static TInt ShimEqsf2(TUint32 aA, TUint32 aB)
+    {
+    const TReal32 a = BitsToFloat(aA);
+    const TReal32 b = BitsToFloat(aB);
+    if (a != a || b != b)
+        {
+        return 1;
+        }
+    return (a == b) ? 0 : ((a < b) ? -1 : 1);
+    }
+
+// __gesf2: caller checks result >= 0; NaN returns -1 (same contract as ShimGtsf2)
+static TInt ShimGesf2(TUint32 aA, TUint32 aB)
+    {
+    const TReal32 a = BitsToFloat(aA);
+    const TReal32 b = BitsToFloat(aB);
+    if (a != a || b != b)
+        {
+        return -1;
+        }
+    return (a > b) ? 1 : ((a < b) ? -1 : 0);
+    }
+
+// __gedf2: caller checks result >= 0; NaN returns -1 (same contract as ShimGtdf2)
+static TInt ShimGedf2(TUint32 aAh, TUint32 aAl, TUint32 aBh, TUint32 aBl)
+    {
+    const TReal64 a = OldToDouble(aAh, aAl);
+    const TReal64 b = OldToDouble(aBh, aBl);
+    if (a != a || b != b)
+        {
+        return -1;
+        }
+    return (a > b) ? 1 : ((a < b) ? -1 : 0);
+    }
+
+// __lesf2: caller checks result <= 0; NaN returns +1 (same convention as ShimLtdf2)
+static TInt ShimLesf2(TUint32 aA, TUint32 aB)
+    {
+    const TReal32 a = BitsToFloat(aA);
+    const TReal32 b = BitsToFloat(aB);
+    if (a != a || b != b)
+        {
+        return 1;
+        }
+    return (a > b) ? 1 : ((a < b) ? -1 : 0);
+    }
+
+// __ltsf2: caller checks result < 0; NaN returns +1 (same contract as ShimLesf2)
+static TInt ShimLtsf2(TUint32 aA, TUint32 aB)
+    {
+    const TReal32 a = BitsToFloat(aA);
+    const TReal32 b = BitsToFloat(aB);
+    if (a != a || b != b)
+        {
+        return 1;
+        }
+    return (a > b) ? 1 : ((a < b) ? -1 : 0);
+    }
+
 static const TShimRegEntry KRtShimEntries[] =
     {
     { "euser", 1528, (TUint32)&ShimFloatsidf, 0, "rtshim", NULL },
@@ -383,8 +509,22 @@ static const TShimRegEntry KRtShimEntries[] =
     { "euser", 1581, (TUint32)&ShimNesf2,   0, "rtshim", NULL },
     { "estlib", 21, (TUint32)&ShimCos, 0, "rtshim", NULL },   // cos(double)
     { "estlib", 22, (TUint32)&ShimSin, 0, "rtshim", NULL },    // sin(double)
-	{ "estlib", 133, (TUint32)&ShimQsort, 0, "rtshim", NULL } // qsort(base, count, size, old comparator)
-	};
+	{ "estlib", 133, (TUint32)&ShimQsort, 0, "rtshim", NULL }, // qsort(base, count, size, old comparator)
+    { "euser", 1455, (TUint32)&ShimAddsf3, 0, "rtshim", NULL },	// __addsf3		
+	{ "euser", 1529, (TUint32)&ShimFloatsisf, 0, "rtshim", NULL },	// __floatsisf	
+	{ "euser", 1532, (TUint32)&ShimGesf2, 0, "rtshim", NULL },	// __gesf2	
+	{ "euser", 1535, (TUint32)&ShimGtsf2, 0, "rtshim", NULL },	// __gtsf2	
+	{ "euser", 1524, (TUint32)&ShimEqsf2,       0, "rtshim", NULL },
+	{ "euser", 1525, (TUint32)&ShimExtendsfdf2, 0, "rtshim", NULL },
+	{ "euser", 1531, (TUint32)&ShimGedf2,       0, "rtshim", NULL },
+	{ "euser", 1538, (TUint32)&ShimLesf2,       0, "rtshim", NULL },
+	{ "euser", 1542, (TUint32)&ShimLtsf2,       0, "rtshim", NULL },
+	{ "euser", 1580, (TUint32)&ShimNegsf2,      0, "rtshim", NULL },
+	{ "euser", 1614, (TUint32)&ShimSubsf3,      0, "rtshim", NULL },
+	{ "euser", 1615, (TUint32)&ShimTruncdfsf2,  0, "rtshim", NULL },
+	{ "estlib",   20,(TUint32)&ShimAtan, 0, "rtshim", NULL },  
+    { "estlib",   40, (TUint32)&ShimSqrt, 0, "rtshim", NULL }
+    };
 
 TInt RtShim_Init()
     {

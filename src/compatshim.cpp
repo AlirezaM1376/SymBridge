@@ -15,6 +15,7 @@
 // The table is added to the shim registry explicitly (CompatShim_Init), owner name "compatshim".
 #include <e32std.h>
 #include <e32base.h>
+#include <e32math.h>
 #include <hal.h>
 #include "compatshim.h"
 #include "shimreg.h"
@@ -116,6 +117,28 @@ static TInt ShimTInt64GreaterEq(const TAny* aThis, const TAny* aRhs)
 static TInt ShimTInt64Greater(const TAny* aThis, const TAny* aRhs)
     {
     return Ld64(aThis) > Ld64(aRhs);
+    }
+
+// euser 501: TInt64::GetTInt()
+// Returns the 64 bit integer as a signed integer (needs work)
+static TInt ShimTInt64GetInt(const TAny* aThis)
+    {
+	const TInt64 v = Ld64(aThis);
+    return (v > (TInt64)KMaxTInt) ? KMaxTInt : ((v < (TInt64)KMinTInt) ? KMinTInt : (TInt)v);
+    }
+
+// euser 502: TReal TInt64::GetTReal() const -- the double goes back in the OLD word order (r0 = high, r1 = low).
+static TUint64 ShimTInt64GetReal(const TAny* aThis)
+    {
+    TReal r = 0.0;
+    TRealX d(Ld64(aThis));
+    if (d.GetTReal(r) != KErrNone)
+        {
+        r = 0.0;
+        }
+    TUint64 u;
+    Mem::Copy(&u, &r, 8);
+    return (u >> 32) | (u << 32);           // an EABI 64-bit result is r0 = low word, so swap the halves
     }
 
 // euser 1283: TBufBase16(TInt aMaxLength). The ctor is protected in v3, so build a trivial
@@ -269,6 +292,13 @@ static TAny* ShimTPtrC8Ctor2(TAny* aThis, const TUint8* aPtr, TInt aLen)
     return aThis;
     }
 
+// found in calypso
+static TAny* ShimTPtrC8Ctor1(TAny* aThis, const TUint8* aPtr)
+    {
+    new (aThis) TPtrC8(aPtr);
+    return aThis;
+    }
+
 static TAny* ShimTPtrC16Ctor0(TAny* aThis)
     {
     new (aThis) TPtrC16();
@@ -284,6 +314,20 @@ static TAny* ShimTBufBase16CtorStr(TAny* aThis, const TUint16* aStr, TInt aMax)
     if (aStr)
         {
         b->Copy(aStr);
+        }
+    return aThis;
+    }
+
+
+// found in calypso...
+// euser 1282: TBufBase16(const TDesC16& aDes, TInt aMaxLength)
+static TAny* ShimTBufBase16CtorDes(TAny* aThis, const TDesC16* aDes, TInt aMax)
+    {	
+	TBufBase16Access* b = new (aThis) TBufBase16Access(aMax);
+    if (aDes)
+        {
+        const TInt n = aDes->Length() < aMax ? aDes->Length() : aMax;
+        b->Copy(aDes->Left(n));
         }
     return aThis;
     }
@@ -331,9 +375,55 @@ static TInt ShimSysAgentConnect(TAny* /*aThis*/)
     return KErrNone;
     }
 
+// euser 1392: TRealX::TRealX(double)  -- this in r0, the double in r1:r2 in OLD order (r1 = high, r2 = low)
+static TAny* ShimTRealXCtorDouble(TAny* aThis, TUint32 aHi, TUint32 aLo)
+    {
+    const TUint64 u = ((TUint64)aHi << 32) | (TUint64)aLo;
+    TReal64 d;
+    Mem::Copy(&d, &u, 8);
+    new (aThis) TRealX(d);
+    return aThis;
+    }
+
+// euser 1393: TRealX::TRealX(float)  -- a float is ONE register (same in old and new ABI)
+static TAny* ShimTRealXCtorFloat(TAny* aThis, TUint32 aBits)
+    {
+    TReal32 f;
+    Mem::Copy(&f, &aBits, 4);
+    new (aThis) TRealX(f);
+    return aThis;
+    }
+
+// euser 1587: TRealX::operator TUint() const  (no v3 export, it is inline there)
+static TUint32 ShimTRealXToUint(const TAny* aThis)
+    {
+    TReal r = 0.0;
+    if (((const TRealX*)aThis)->GetTReal(r) != KErrNone || r < 0.0)
+        {
+        return 0;
+        }
+    return (r >= 4294967295.0) ? 0xFFFFFFFFu : (TUint32)r;
+    }
+
+// apgrfx 1: TApaTask::TApaTask(RWsSession&)    apgrfx 92: SetWgId(int)    apgrfx 50: KillTask()
+static TAny* ShimTApaTaskCtor(TAny* aThis, TAny* /*aWs*/)
+    {
+    Mem::FillZ(aThis, 8);                   // the old TApaTask is {iWsSession, iWgId}: zero only what it owns
+    return aThis;
+    }
+	
+static void ShimTApaTaskSetWgId(TAny* /*aThis*/, TInt /*aWgId*/)
+    {
+    }
+	
+static TInt ShimTApaTaskKill(TAny* /*aThis*/)
+    {
+    return KErrNone;                        // never kills anything: the only application window group is the host's
+    }
+
 static const TShimRegEntry KCompatShimEntries[] =
     {
-	{ "euser", 75,   (TUint32)&ShimAppendNum,      0, "compatshim", NULL },   // TDes8::AppendNum(unsigned int, TRadix)
+	{ "euser", 75,   (TUint32)&ShimAppendNum,      0, "compatshim", NULL },   // TDes8::AppendNum(unsigned int, TRadix)   
     { "euser",  202, (TUint32)&ShimMemCompare, 0, "compatshim", NULL },   // Mem::Compare(const TUint8*, TInt, const TUint8*, TInt)
     { "euser",  531, (TUint32)&ShimHomeTime, 0, "compatshim", NULL },   // TTime::HomeTime()
     { "euser",  695, (TUint32)&ShimMicroSecondsFrom, 0, "compatshim", NULL },   // TTime::MicroSecondsFrom(TTime) const
@@ -341,7 +431,8 @@ static const TShimRegEntry KCompatShimEntries[] =
     { "euser",  875, (TUint32)&ShimReAlloc, 0, "compatshim", NULL },   // User::ReAlloc(void*, TInt)
     { "euser", 1021, (TUint32)&ShimTRectSetRect, 0, "compatshim", NULL },   // TRect::SetRect(const TPoint&, const TSize&)
     { "euser", 1166, (TUint32)&ShimUniversalTime, 0, "compatshim", NULL },   // TTime::UniversalTime()
-    { "euser", 1281, (TUint32)&ShimTBufBase16CtorStr, 0, "compatshim", NULL },   // TBufBase16::TBufBase16(const TUint16*, TInt)
+    { "euser", 1281, (TUint32)&ShimTBufBase16CtorStr, 0, "compatshim", NULL },   // TBufBase16::TBufBase16(const TUint16*, TInt) 
+    { "euser", 1282, (TUint32)&ShimTBufBase16CtorDes, 0, "compatshim", NULL },   // TBufBase16::TBufBase16(const TDesC16&, TInt)
     { "euser", 1283, (TUint32)&ShimTBufBase16Ctor, 0, "compatshim", NULL },   // TBufBase16::TBufBase16(TInt)
     { "euser", 1366, (TUint32)&ShimTPtr8CtorMax, 0, "compatshim", NULL },   // TPtr8::TPtr8(TUint8*, TInt)
     { "euser", 1367, (TUint32)&ShimTPtr8Ctor, 0, "compatshim", NULL },   // TPtr8::TPtr8(TUint8*, TInt, TInt)
@@ -350,11 +441,14 @@ static const TShimRegEntry KCompatShimEntries[] =
     { "euser", 1381, (TUint32)&ShimTPtr16CtorMax, 0, "compatshim", NULL },   // TPtr16::TPtr16(TUint16*, TInt)
     { "euser", 1382, (TUint32)&ShimTPtr16Ctor, 0, "compatshim", NULL },   // TPtr16::TPtr16(TUint16*, TInt, TInt)
     { "euser", 1384, (TUint32)&ShimTPtrC8Ctor0, 0, "compatshim", NULL },   // TPtrC8::TPtrC8()
+    { "euser", 1385, (TUint32)&ShimTPtrC8Ctor1, 0, "compatshim", NULL },   // TPtrC8::TPtrC8(const unsigned char*)
     { "euser", 1386, (TUint32)&ShimTPtrC8Ctor2, 0, "compatshim", NULL },   // TPtrC8::TPtrC8(const TUint8*, TInt)
     { "euser", 1406, (TUint32)&ShimTPtrC16Ctor0, 0, "compatshim", NULL },   // TPtrC16::TPtrC16()
     { "euser", 1407, (TUint32)&ShimTPtrC16Ctor, 0, "compatshim", NULL },   // TPtrC16::TPtrC16(const TUint16*)
     { "euser", 1431, (TUint32)&ShimTBufBase8Ctor1, 0, "compatshim", NULL },   // TBufBase8::TBufBase8(TInt)
-    { "euser", 1432, (TUint32)&ShimTBufBase8Ctor2, 0, "compatshim", NULL },   // TBufBase8::TBufBase8(TInt, TInt)
+    { "euser", 1432, (TUint32)&ShimTBufBase8Ctor2, 0, "compatshim", NULL },   // TBufBase8::TBufBase8(TInt, TInt) 
+    { "euser", 501, (TUint32)&ShimTInt64GetInt, 0, "compatshim", NULL },   // TInt64::GetTInt() const
+    { "euser", 502, (TUint32)&ShimTInt64GetReal, 0, "compatshim", NULL },   // TInt64::GetTReal() const
     { "euser", 1496, (TUint32)&ShimTInt64AssignInt, 0, "compatshim", NULL },   // TInt64::operator=(int)
     { "euser", 1514, (TUint32)&ShimDivsi3, 0, "compatshim", NULL },   // __divsi3
     { "euser", 1530, (TUint32)&ShimTInt64GreaterEq, 0, "compatshim", NULL },   // TInt64::operator>=(const TInt64&) const
@@ -365,7 +459,13 @@ static const TShimRegEntry KCompatShimEntries[] =
     { "hal",    1, (TUint32)&ShimHalGet, 0, "compatshim", NULL },   // HAL::Get(TAttribute, TInt&)
     { "plpvariant",    6, (TUint32)&ShimGetMachineIdL, 0, "compatshim", NULL },   // PlpVariant::GetMachineIdL(TBuf<128>&)
     { "sysagt",   18, (TUint32)&ShimSysAgentCtor, 0, "compatshim", NULL },   // RSystemAgent::RSystemAgent()
-    { "sysagt",   20, (TUint32)&ShimSysAgentConnect, 0, "compatshim", NULL }   // RSystemAgentBase::Connect()
+    { "sysagt",   20, (TUint32)&ShimSysAgentConnect, 0, "compatshim", NULL },   // RSystemAgentBase::Connect()
+	{ "euser", 1392, (TUint32)&ShimTRealXCtorDouble, 0, "compatshim", NULL },   // TRealX::TRealX(double)
+    { "euser", 1393, (TUint32)&ShimTRealXCtorFloat,  0, "compatshim", NULL },   // TRealX::TRealX(float)
+    { "euser", 1587, (TUint32)&ShimTRealXToUint,     0, "compatshim", NULL },   // TRealX::operator TUint() const
+	{ "apgrfx",   1, (TUint32)&ShimTApaTaskCtor,    0, "compatshim", NULL },   // TApaTask::TApaTask(RWsSession&)
+    { "apgrfx",  50, (TUint32)&ShimTApaTaskKill,    0, "compatshim", NULL },   // TApaTask::KillTask()
+    { "apgrfx",  92, (TUint32)&ShimTApaTaskSetWgId, 0, "compatshim", NULL },   // TApaTask::SetWgId(int)
     };
 
 TInt CompatShim_Init()

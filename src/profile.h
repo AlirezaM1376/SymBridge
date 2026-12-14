@@ -49,9 +49,12 @@ struct TGameProfile
     TInt iStopStateValue;   // stop_state_value
 	
 	TInt iKeysPlain;        // keys_plain       1 = the control-stack route also gets the plain EEventKey (menus of games that read only that)
+	TInt iLeadSite;         // lead_site        code offset of a new[] that needs spare room in front (0 = off)
 	TInt iAutoCmd;          // auto_cmd   command id sent once to the game's AppUi::HandleCommandL after start-up (0 = none)
 		
-    // show_fps, max_fps and the softkey commands as this game's profile sets them; a field the profile does
+    TInt iBelleFixes; // new exper
+	
+	// show_fps, max_fps and the softkey commands as this game's profile sets them; a field the profile does
     // not mention is KPrefUnset and the configs.cfg value is used.
     TSharedPrefs iPrefs;
     };

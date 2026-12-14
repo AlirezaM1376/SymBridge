@@ -5,5 +5,6 @@
 #include <e32std.h>
 
 TInt MemShim_Init();                                // explicitly add the immutable memshim table to the registry
+void MemShim_SetLeadSite(TInt aSite);
 
 #endif

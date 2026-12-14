@@ -15,6 +15,7 @@
 #include "crashwatch.h"
 #include "shimreg.h"
 #include "memshim.h"
+#include "hostcaps.h"
 
 static void NoteAlloc(TUint aSize, TAny* aPtr, TUint32 aLr)
     {
@@ -39,7 +40,7 @@ static void NoteAlloc(TUint aSize, TAny* aPtr, TUint32 aLr)
 static TAny* ShimCBaseNew(TUint aSize)              // CBase::operator new(uint)
     {
     TAny* p = User::AllocZ(aSize);
-    NoteAlloc(aSize, p, (TUint32)__builtin_return_address(0));
+	NoteAlloc(aSize, p, (TUint32)__builtin_return_address(0));
     return p;                                       // NULL on failure, like old code
     }
 static TAny* ShimCBaseNewL(TUint aSize)             // CBase::newL(uint) == new (ELeave)
@@ -60,19 +61,58 @@ static TAny* ShimCBaseCtor(TAny* aThis)             // CBase::CBase(): memory is
 
 // Zeroed on purpose: old games read memory they never wrote (Qwak: the first word of its game object) and
 // got zeros from the fresh old heap. It's fine on S60v3 but Belle reuses cells, so the host must hand out zeros itself.
+// static TAny* ShimBuiltinNew(TUint aSize)            // __builtin_new / __builtin_vec_new
+    // {
+	// TAny* p = gCaps.iSymbian3Plus ? User::AllocZ(aSize) : User::Alloc(aSize);    // old code assumes fresh (zeroed) heap memory (Belle fix)                 
+	// NoteAlloc(aSize, p, (TUint32)__builtin_return_address(0));
+    // return p;
+    // }
+
+// static void ShimBuiltinDelete(TAny* aPtr)           // __builtin_delete / __builtin_vec_delete
+    // {
+	// CRUMB_HOT(4, aPtr, 0, __builtin_return_address(0));	
+	// User::Free(aPtr);
+    // }
+
+// Snails: draws slightly before the start of its screen buffer (new[] at game+0x4580)
+const TInt KLead = 0x1000;
+static TUint8* gLead[4];
+static TUint32 gLeadSite = 0;
+void MemShim_SetLeadSite(TInt aSite) { gLeadSite = aSite; }
+
 static TAny* ShimBuiltinNew(TUint aSize)            // __builtin_new / __builtin_vec_new
     {
-    TAny* p = User::AllocZ(aSize);                  // old code assumes fresh (zeroed) heap memory (Belle fix)
+	TInt slot = -1;
+	if (gLeadSite && ((TUint32)__builtin_return_address(0) & 0xFFFFF) == gLeadSite){
+        for (TInt i = 3; i >= 0; i--)
+			if (!gLead[i])
+				slot = i;
+	}
+    // 0x20000 = the full wrap size, so Snails.app needs no patch
+    const TUint n = slot < 0 ? aSize : KLead + (aSize > 0x20000 ? aSize : 0x20000);
+    TUint8* p = (TUint8*)(gCaps.iSymbian3Plus ? User::AllocZ(n) : User::Alloc(n));
     NoteAlloc(aSize, p, (TUint32)__builtin_return_address(0));
+    if (p && slot >= 0)
+        {
+        p += KLead;
+        gLead[slot] = p;
+        }
     return p;
     }
 
 static void ShimBuiltinDelete(TAny* aPtr)           // __builtin_delete / __builtin_vec_delete
     {
-	CRUMB_HOT(4, aPtr, 0, __builtin_return_address(0));
+    CRUMB_HOT(4, aPtr, 0, __builtin_return_address(0));
+    for (TInt i = 0; aPtr && i < 4; i++)
+        if (gLead[i] == aPtr)
+            {
+            gLead[i] = NULL;
+            aPtr = (TUint8*)aPtr - KLead;
+            break;
+            }
     User::Free(aPtr);
     }
-
+	
 static void ShimPureVirtual()
     {
     User::Panic(_L("OLDGAME"), 1);
@@ -189,7 +229,7 @@ static TInt ShimCompressAllHeaps()                  // euser 211
 static TAny* ShimAllocL(TInt aSize)                 // User::AllocL(int), euser 35
     {
 	CRUMB_HOT(6, aSize, 0, __builtin_return_address(0));
-    TAny* p = User::AllocZ(aSize);                  // old code assumes fresh (zeroed) heap memory; Belle reuses cells
+	TAny* p = gCaps.iSymbian3Plus ? User::AllocZ(aSize) : User::Alloc(aSize); // old code assumes fresh (zeroed) heap memory; Belle reuses cells              
     if (!p)
         {
         TOldRt::Leave(KErrNoMemory);
