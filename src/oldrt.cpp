@@ -8,11 +8,14 @@ static const TUint32 KSetJmpCode[]  = { 0xE8806FF0, 0xE3A00000, 0xE12FFF1E };
 //                   ldmia r0,{r4-r11,sp,lr} ; mov r0,r2 ; bx lr
 static const TUint32 KLongJmpCode[] = { 0xE3510000, 0x03A01001, 0xE1A02001,
                                         0xE8906FF0, 0xE1A00002, 0xE12FFF1E };
-// call1(fn, arg, resultPtr): push {r4-r6,lr} ; mov r4,r0 ; mov r5,r2 ; mov r0,r1 ;
-//                            blx r4 ; str r0,[r5] ; pop {r4-r6,pc}
-// 4 registers pushed on purpose: keeps sp 8-byte aligned for the callee.
-static const TUint32 KCall1Code[]   = { 0xE92D4070, 0xE1A04000, 0xE1A05002, 0xE1A00001,
-                                        0xE12FFF34, 0xE5850000, 0xE8BD8070 };
+
+// call1(fn, arg, resultPtr): push {r4-r12,lr} ; mov r4,r0 ; mov r5,r2 ; mov r0,r1 ;
+// 							  blx r4 ; str r0,[r5] ; pop {r4-r12,pc}
+// All callee-saved registers are pushed (10 regs = 40 bytes, so sp stays 8-aligned for the callee). Old code
+// does not always preserve r7-r11 (HellStriker's idle callback came back with r11 = -19) and the host is built
+// with frame pointers, so it would fault on its next use of fp. Do not shrink the push list.				
+static const TUint32 KCall1Code[]   = { 0xE92D5FF0, 0xE1A04000, 0xE1A05002, 0xE1A00001,
+                                        0xE12FFF34, 0xE5850000, 0xE8BD9FF0 };
 
 // TTrap::Trap(this=r0, TInt& aResult=r1) -- runs in the OLD caller's frame:
 //   push {r1,r4,r5,lr} ; mov r4,sp ; bic sp,sp,#7 ; mov r0,r1 ; ldr r5,[pc,#0x14] ; blx r5   (TrapPush(aResult))
@@ -23,10 +26,14 @@ static const TUint32 KTrapCode[] = { 0xE92D4032, 0xE1A0400D, 0xE3CDD007, 0xE1A00
                                      0xE59F5014, 0xE12FFF35, 0xE1A0D004, 0xE8BD4032,
                                      0xE8806FF0, 0xE3A00000, 0xE12FFF1E, 0x00000000 };
 
-// calla(fn=r0, args=r1, resultPtr=r2): push {r4-r6,lr} ; mov r4,r0 ; mov r5,r2 ; mov r6,r1 ;
-//                                      ldmia r6,{r0-r3} ; blx r4 ; str r0,[r5] ; pop {r4-r6,pc}
-static const TUint32 KCallACode[]   = { 0xE92D4070, 0xE1A04000, 0xE1A05002, 0xE1A06001,
-                                        0xE896000F, 0xE12FFF34, 0xE5850000, 0xE8BD8070 };
+// calla(fn=r0, args=r1, resultPtr=r2): push {r4-r12,lr} ; mov r4,r0 ; mov r5,r2 ; mov r6,r1 ; cleanup
+// ldmia r6,{r0-r3} ; blx r4 ; str r0,[r5] ; pop {r4-r12,pc}
+
+// All callee-saved registers are pushed (10 regs = 40 bytes, so sp stays 8-aligned for the callee). Old code
+// does not always preserve r7-r11 (HellStriker's idle callback came back with r11 = -19) and the host is built
+// with frame pointers, so it would fault on its next use of fp. Do not shrink the push list.
+static const TUint32 KCallACode[]   = { 0xE92D5FF0, 0xE1A04000, 0xE1A05002, 0xE1A06001,
+                                        0xE896000F, 0xE12FFF34, 0xE5850000, 0xE8BD9FF0 };
 typedef void (*TCallAFn)(TAny* aFn, const TInt* aArgs, TInt* aResult);
 static TCallAFn gCallA = NULL;
 
@@ -253,6 +260,19 @@ void TOldRt::NotePop()
     State().iCleanupDepth--;
     }
 
+// Diagnostic: remember the last leaves (reason + who threw it), printed at exit by the host.
+TInt gLeaveCount = 0;
+TInt gLeaveReason[32];
+TUint32 gLeaveLr[32];
+
+static void NoteLeave(TInt aReason, TUint32 aLr)
+    {
+    const TInt i = gLeaveCount % 32;
+    gLeaveReason[i] = aReason;
+    gLeaveLr[i] = aLr;
+    gLeaveCount++;
+    }
+	
 static void DoLeave(TInt aReason, TBool aDestroy)
     {
     TOldThreadState& st = TOldRt::State();
@@ -290,8 +310,19 @@ static void DoLeave(TInt aReason, TBool aDestroy)
     gLongJmp(f->iBuf, 1);
     }
 
-void TOldRt::Leave(TInt aReason)   { DoLeave(aReason, ETrue); }
-void TOldRt::Abandon(TInt aReason) { DoLeave(aReason, EFalse); }
+// void TOldRt::Leave(TInt aReason){ DoLeave(aReason, ETrue); }
+// void TOldRt::Abandon(TInt aReason) { DoLeave(aReason, EFalse); }
+
+void TOldRt::Leave(TInt aReason)
+    {
+    NoteLeave(aReason, (TUint32)__builtin_return_address(0));
+    DoLeave(aReason, ETrue);
+    }
+void TOldRt::Abandon(TInt aReason)
+    {
+    NoteLeave(aReason, (TUint32)__builtin_return_address(0));
+    DoLeave(aReason, EFalse);
+    }
 
 // Not inlined, so that the frame holding the jump buffer is a real frame.
 static TInt CallOldTrapped(TAny* aFn, TInt aArg, TInt& aResult, const TInt* aArgs) __attribute__((noinline));

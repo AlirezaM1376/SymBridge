@@ -35,10 +35,13 @@
 #include "ctlreg.h"
 #include "hostconfig.h"
 #include "swscale.h"
+#include "hostcaps.h"
+#include "memshim.h"
 #include "symbridge.hrh"
 
 _LIT8(KBuildId, "build: 1.1.0 " __DATE__ " " __TIME__);
 static void HostDoPendingExitL();
+
 static TInt HostShim_Init();                 // registers the host-object shims (defined below)
 static TBool gExitRequested = EFalse;           // the game called CEikAppUi::Exit()
 static TInt gKeysPlain = 0;                     // profile keys_plain: the control-stack route also gets the plain EEventKey
@@ -169,6 +172,7 @@ public:
                 }
 			gLogLevel = iCfg.iLogging;                       // 0 also stops the crumbs
 			iLog->SetFlushEachLine(iCfg.iLogging >= 2);
+			if (gLogLevel >= 2) { StartPcSampler(); }
             }
 
         iTimer = CPeriodic::NewL(CActive::EPriorityStandard);   // above any game CIdle (they use -20 .. -100)
@@ -258,6 +262,7 @@ private:
 
     TKeyResponse OfferKeyEventL(const TKeyEvent& aKey, TEventCode aType)
         {		
+			
         // Scale hot key (configs.cfg: scale_key, default Green/Call key). The mode changes on key UP so a held
         // key cannot cycle repeatedly; down, up and the plain key event are all swallowed.
         if (iShowFrames && iCfg.iScaleKey != 0 && aKey.iScanCode == iCfg.iScaleKey)
@@ -300,17 +305,46 @@ private:
             if (aType == EEventKeyDown || aType == EEventKeyUp ||
                 (aType == EEventKey && (iGame->KeysViaAppUi() || gKeysPlain)) )
                 {
-                if (aKey.iScanCode >= 0 && aKey.iScanCode < 256)
-                    {
-                    if (aType == EEventKeyDown)
-                        {
-                        iDown[aKey.iScanCode >> 5] |= (1u << (aKey.iScanCode & 31));
-                        }
-                    else if (aType == EEventKeyUp)
-                        {
-                        iDown[aKey.iScanCode >> 5] &= ~(1u << (aKey.iScanCode & 31));
-                        }
-                    }
+					
+					// Temporary Nokia E71 scan-code translation
+					TKeyEvent gameKey = aKey;
+					switch (gameKey.iScanCode)
+						{
+						case 82: gameKey.iScanCode = 49; break; // 1
+						case 84: gameKey.iScanCode = 50; break; // 2
+						case 89: gameKey.iScanCode = 51; break; // 3
+						case 70: gameKey.iScanCode = 52; break; // 4
+						case 71: gameKey.iScanCode = 53; break; // 5
+						case 72: gameKey.iScanCode = 54; break; // 6
+						case 86: gameKey.iScanCode = 55; break; // 7
+						case 66: gameKey.iScanCode = 56; break; // 8
+						case 78: gameKey.iScanCode = 57; break; // 9
+						case 77: gameKey.iScanCode = 48; break; // 0
+						}
+	
+                // if (aKey.iScanCode >= 0 && aKey.iScanCode < 256)
+                    // {
+                    // if (aType == EEventKeyDown)
+                        // {
+                        // iDown[aKey.iScanCode >> 5] |= (1u << (aKey.iScanCode & 31));
+                        // }
+                    // else if (aType == EEventKeyUp)
+                        // {
+                        // iDown[aKey.iScanCode >> 5] &= ~(1u << (aKey.iScanCode & 31));
+                        // }
+                    // }
+				if (gameKey.iScanCode >= 0 && gameKey.iScanCode < 256) // e71 test
+				{
+				if (aType == EEventKeyDown)
+					{
+					iDown[gameKey.iScanCode >> 5] |= (1u << (gameKey.iScanCode & 31));
+					}
+				else if (aType == EEventKeyUp)
+					{
+					iDown[gameKey.iScanCode >> 5] &= ~(1u << (gameKey.iScanCode & 31));
+					}
+				}
+				
                 TInt consumed = 0;
 
                 const TInt f0 = GfxFake_FrameCount();
@@ -318,7 +352,8 @@ private:
                 TInt kr;
                     {
                     TGameCallScope scope;
-                    kr = iGame->OfferKey(*iLog, aKey, (TInt)aType, consumed);
+                    //kr = iGame->OfferKey(*iLog, aKey, (TInt)aType, consumed);
+					kr = iGame->OfferKey(*iLog, gameKey, (TInt)aType, consumed); // e71 test
                     }
                 const TUint32 dt = User::NTickCount() - t0;
                 if (dt > 100 && gSlowKeyLogs < 20)
@@ -711,7 +746,8 @@ public:
         gHostAppUi = this;
 
         OpenHostLog(CEikonEnv::Static()->FsSession(), iLog);
-        iLog.Logf(_L8("crash watch thread -> %d"), StartCrashWatch(gLogPath));
+		//iLog.SetFlushEachLine(ETrue); // for debugging
+		iLog.Logf(_L8("crash watch thread -> %d"), StartCrashWatch(gLogPath));
         User::SetExceptionHandler(UiExcHandler, 0xFFFFFFFF);
         iLog.Text(_L8("SymBridge GUI start"));
         iLog.Text(KBuildId);
@@ -775,6 +811,9 @@ public:
 			Profile_Load(gfs, gi->iUid3, gi->iCodeSize, prof, iLog);
 			gKeysPlain = prof.iKeysPlain;
             iLog.Logf(_L8("profile: keys_plain=%d"), prof.iKeysPlain);
+			MemShim_SetLeadSite(prof.iLeadSite);
+			iLog.Logf(_L8("profile: lead_site=%d"), prof.iLeadSite);
+			HostCaps_Init(&iLog, prof.iBelleFixes);  // apply belle fixes if phone is running Belle
             }
         else
             {
@@ -868,7 +907,8 @@ public:
         tEnd.UniversalTime();
         const TInt ms = (TInt)((tEnd.Int64() - iT0) / 1000);
         iLog.Logf(_L8("gfx: total frames %d in %d ms"), GfxFake_FrameCount(), ms);
-        // final summary: leak check, exit reason and linker statistics
+		
+		// final summary: leak check, exit reason and linker statistics
         TInt ramExit = 0;
         if (HAL::Get(HALData::EMemoryRAMFree, ramExit) == KErrNone)
             {
@@ -1130,6 +1170,201 @@ static TAny* ShimCoeControlCtor(TAny* aThis)
     return aThis;
     }
 
+// eikcore 95: CEikonEnv::InfoWinL(const TDesC16&, const TDesC16&)
+static void ShimEikonInfoWin(TAny* /*aThis*/, const TDesC16* aFirstLine, const TDesC16* aSecondLine)
+    {
+    if (gHostAppUi && aFirstLine && aSecondLine) // maybe a cap on logging later (if necessary)
+        {
+        TBuf8<80> a, b;
+        a.Copy(aFirstLine->Left(a.MaxLength()));
+        b.Copy(aSecondLine->Left(b.MaxLength()));
+        gHostAppUi->HostLog().Logf(_L8("eikon: InfoWinL('%S', '%S') (not shown)"), &a, &b);
+        }
+    }
+
+// eikcore 10: CEikonEnv::AlertWin(const TDesC16&, const TDesC16&) -- member: this in r0. Logged like InfoWinL, not shown.
+static TInt gAlertLogs = 0;
+static void ShimEikonAlertWin(TAny* /*aThis*/, const TDesC16* aFirstLine, const TDesC16* aSecondLine)
+    {
+    if (gHostAppUi && aFirstLine && aSecondLine && gAlertLogs < 16)
+        {
+        gAlertLogs++;
+        TBuf8<80> a, b;
+        a.Copy(aFirstLine->Left(a.MaxLength()));
+        b.Copy(aSecondLine->Left(b.MaxLength()));
+        gHostAppUi->HostLog().Logf(_L8("eikon: AlertWin('%S', '%S') (not shown)"), &a, &b);
+        }
+    }
+
+// msgs 151: static CMsvSession* CMsvSession::OpenSyncL(MMsvSessionObserver&)
+// The game only needs "a session object". A real v3 session would call the observer through an old vtable and its own
+// vtable layout differs, so the host returns a fake with an old-style vtable (word 2 = dtor, all other words return 0).
+static TUint32 gMsvVt[32];
+static TBool gMsvVtReady = EFalse;
+
+static void MsvFakeDtor(TUint32* aThis, TInt aFlags)
+    {
+    if (aFlags & 1)
+        {
+        User::Free(aThis);
+        }
+    }
+
+static TInt MsvFakeSlot()
+    {
+    return 0;
+    }
+
+// ---- SMS facade: never sends a real message. See sdancer 0x31380 (SendSMS) ----
+static TUint32 gMtmVt[32];
+
+static void MsvEnsureVt()
+    {
+    if (!gMsvVtReady)
+        {
+        for (TInt i = 0; i < 32; i++) { gMsvVt[i] = (TUint32)&MsvFakeSlot; }
+        gMsvVt[0] = 0;
+		gMsvVt[1] = 0;
+		gMsvVt[2] = (TUint32)&MsvFakeDtor;
+        gMsvVtReady = ETrue;
+        }
+    }
+
+static TUint8* gSmsSender = NULL;      // sdancer: the SMS sender object (= the observer passed to OpenSyncL)
+static TAny* ShimMsvOpenSyncL(TAny* aObserver)
+    {
+    gSmsSender = (TUint8*)aObserver;
+	MsvEnsureVt();
+    TUint32* o = (TUint32*)User::AllocZ(32);
+    if (!o)
+        {
+        TOldRt::Leave(KErrNoMemory);
+        }
+    o[0] = (TUint32)gMsvVt;
+    if (gHostAppUi)
+        {
+        gHostAppUi->HostLog().Logf(_L8("msgs: CMsvSession::OpenSyncL -> fake session %08x"), (TUint32)o);
+        }
+    return o;
+    }
+
+static TInt MsvFakeInvalid()                 // MTM vt+20 = ValidateMessage
+    {
+    // 20 years old game on an emulator: pretend the message went out.
+    // IsSMSSent (0x317f0) reads and clears the byte at sender+52, which the game itself sets on event 0x1005.
+    if (gSmsSender) { gSmsSender[52] = 1; }
+    if (gHostAppUi) { gHostAppUi->HostLog().Logf(_L8("sms: SendSMS faked as sent (no real message)")); }
+    return -5;                               // non-zero: the game stops here, nothing real is touched
+    }
+	
+static void MtmFakeDtor(TUint32* aThis, TInt aFlags)
+    {
+    TUint32* ent = (TUint32*)aThis[2];
+    if (ent) { User::Free((TAny*)ent[8]); }          // TMsvEntry storage
+    User::Free((TAny*)aThis[2]);                      // fake CMsvEntry
+    User::Free((TAny*)aThis[7]);                      // fake body
+    User::Free((TAny*)aThis[10]);                     // fake header
+    TUint32* hdr = (TUint32*)aThis[12];               // +48 -> +28 -> +24 chain
+    if (hdr)
+        {
+        TUint32* msg = (TUint32*)hdr[7];
+        if (msg) { User::Free((TAny*)msg[6]); }
+        User::Free(msg);
+        User::Free(hdr);
+        }
+    if (aFlags & 1) { User::Free(aThis); }
+    }
+
+static TAny* MsvNewFake(TInt aSize, const TUint32* aVt)
+    {
+    TUint32* o = (TUint32*)User::AllocZ(aSize);
+    if (!o) { TOldRt::Leave(KErrNoMemory); }
+    o[0] = (TUint32)aVt;
+    return o;
+    }
+
+// msgs 136: CClientMtmRegistry::NewL(CMsvSession&, TTimeIntervalMicroSeconds32)
+static TAny* ShimMtmRegNewL(TAny*, TInt)
+    {
+    MsvEnsureVt();
+    return MsvNewFake(32, gMsvVt);
+    }
+
+// msgs 141: CClientMtmRegistry::NewMtmL(TUid)	
+static TAny* ShimMtmNewMtmL(TAny*, TUint32)
+    {
+    MsvEnsureVt();
+    for (TInt i = 0; i < 32; i++) { gMtmVt[i] = gMsvVt[i]; }
+    gMtmVt[2] = (TUint32)&MtmFakeDtor;
+    gMtmVt[5] = (TUint32)&MsvFakeInvalid;
+    TUint32* m = (TUint32*)MsvNewFake(64, gMtmVt);
+        TUint32* ent = (TUint32*)MsvNewFake(64, gMsvVt);
+    ent[8] = (TUint32)User::AllocZ(96);              // +32 TMsvEntry storage (84 bytes used)
+    m[2]  = (TUint32)ent;                            // +8  CMsvEntry*
+    m[7]  = (TUint32)MsvNewFake(32, gMsvVt);         // +28 body
+    m[10] = (TUint32)MsvNewFake(64, gMsvVt);         // +40 header
+    // sdancer 1.0.2 reads the sent message back: mtm+48 -> +28 -> +24 = PDU, PDU+4 = type (0)
+    TUint32* pdu = (TUint32*)MsvNewFake(32, gMsvVt);
+    TUint32* msg = (TUint32*)MsvNewFake(64, gMsvVt);  msg[6] = (TUint32)pdu;
+    TUint32* hdr = (TUint32*)MsvNewFake(64, gMsvVt);  hdr[7] = (TUint32)msg;
+    m[12] = (TUint32)hdr;
+    return m;
+    }
+
+// msgs 261: CMsvEntrySelection::CMsvEntrySelection()  (game allocates 0x18 with newL; we only give it a valid dtor)
+static TAny* ShimMsvSelCtor(TUint32* aThis)
+    {
+    MsvEnsureVt();
+    aThis[0] = (TUint32)gMsvVt;
+    return aThis;
+    }
+
+// msgs 275 / 276: TMsvEntry() and TMsvEntry(const TMsvEntry&): the OLD object is 84 bytes
+static TAny* ShimMsvEntryCtor(TAny* aThis)
+    {
+    Mem::FillZ(aThis, 84);
+    return aThis;
+    }
+static TAny* ShimMsvEntryCopy(TAny* aThis, const TAny* aSrc)
+    {
+    Mem::Copy(aThis, aSrc, 84);
+    return aThis;
+    }
+
+// msgs 218 SwitchCurrentEntryL, 284 ChangeL, 286 CreateL, gsmu 130 SetServiceCenterAddressL
+static TInt ShimMsvNoop() { return 0; }
+
+// msgs 284: CMsvEntry::ChangeL(const TMsvEntry&). 1.02 reads the "sent" entry back and
+// compares description (+0x44) and details (+0x4c) with what it sent, so keep a copy.
+static TUint32 gSmsDet[2] = { 0, 0 };                // TPtrC iDetails (= the number)
+static TInt ShimMsvChangeL(TUint32* aThis, const TUint32* aEntry)
+    {
+    TUint32* store = (TUint32*)aThis[8];
+    if (store && aEntry)
+        {
+        Mem::Copy(store, aEntry, 84);
+        gSmsDet[0] = aEntry[0x4c / 4];
+        gSmsDet[1] = aEntry[0x50 / 4];
+        }
+    return 0;
+    }
+
+// smcm 42: CSmsNumber::Address() const -> empty TPtrC (r0:r1)
+static TUint64 ShimSmsNumAddress() { return 0; }
+
+// ---- sdancer 1.0.2: etel constructors + gsmu ToFromAddress ---------------
+// The four etel objects (RTelServer/RPhone/RLine/RCall) live inside a
+// zeroed CBase object, so the old ctor has nothing to initialise.
+// The call watcher's ConstructL is skipped by a code patch, so nothing
+// else of etel is ever reached.
+static TAny* ShimEtelCtor(TAny* aThis) { return aThis; }
+	
+// gsmu 159: CSmsPDU::ToFromAddress() const -> old TPtrC in r0:r1 = the number the game sent to
+static TUint64 ShimSmsToFromAddress(TAny*)
+    {
+		return ((TUint64)gSmsDet[1] << 32) | gSmsDet[0];
+	}
+
 // Host shims: entries that need the host objects of this file (AppUi, old application, fake CCoeEnv, exit
 // request). Registered explicitly at start-up (HostShim_Init), owner "lhgui". The TTrap entries are in oldrt.cpp.
 static const TShimRegEntry KHostShimEntries[] =
@@ -1152,8 +1387,27 @@ static const TShimRegEntry KHostShimEntries[] =
     { "eikcore", 213,  (TUint32)&ShimBaseDtorNoop,       0, "lhgui", NULL },   // CEikDocument::~CEikDocument()
     { "cone",    223,  (TUint32)&ShimCoeEnvStatic,       0, "lhgui", NULL },   // CCoeEnv::Static()
     { "cone",    232,  (TUint32)&ShimBaseDtorNoop,       0, "lhgui", NULL },   // CCoeControl::~CCoeControl()
-    { "cone",    236,  (TUint32)&ShimCoeControlCtor,     0, "lhgui", NULL }    // CCoeControl::CCoeControl()
-    };
+    { "cone",    236,  (TUint32)&ShimCoeControlCtor,     0, "lhgui", NULL },   // CCoeControl::CCoeControl()
+    { "eikcore", 95,   (TUint32)&ShimEikonInfoWin,       0, "lhgui", NULL },   // CEikonEnv::InfoWinL(const TDesC16&, const TDesC16&)
+    { "eikcore", 251,  (TUint32)&ShimNoopArgs,           0, "lhgui", NULL },   // CEikAppUi::HandleWsEventL(const TWsEvent&, CCoeControl*): the host AppUi already did the work
+    { "eikcore", 10,   (TUint32)&ShimEikonAlertWin,      0, "lhgui", NULL },   // CEikonEnv::AlertWin(const TDesC16&, const TDesC16&)
+    { "msgs",    151,  (TUint32)&ShimMsvOpenSyncL,       0, "lhgui", NULL },   // CMsvSession::OpenSyncL(MMsvSessionObserver&): not supported
+	{ "msgs",    136,  (TUint32)&ShimMtmRegNewL,         0, "lhgui", NULL },   // CClientMtmRegistry::NewL
+    { "msgs",    141,  (TUint32)&ShimMtmNewMtmL,         0, "lhgui", NULL },   // NewMtmL (fake MTM, SendSMS is blocked)
+    { "msgs",    218,  (TUint32)&ShimMsvNoop,            0, "lhgui", NULL },   // CBaseMtm::SwitchCurrentEntryL
+    { "msgs",    261,  (TUint32)&ShimMsvSelCtor,         0, "lhgui", NULL },   // CMsvEntrySelection::CMsvEntrySelection
+    { "msgs",    275,  (TUint32)&ShimMsvEntryCtor,       0, "lhgui", NULL },   // TMsvEntry::TMsvEntry()
+    { "msgs",    276,  (TUint32)&ShimMsvEntryCopy,       0, "lhgui", NULL },   // TMsvEntry::TMsvEntry(const TMsvEntry&)
+    { "msgs",    284,  (TUint32)&ShimMsvChangeL,         0, "lhgui", NULL },   // CMsvEntry::ChangeL
+	{ "msgs",    286,  (TUint32)&ShimMsvNoop,            0, "lhgui", NULL },   // CMsvEntry::CreateL
+    { "gsmu",    130,  (TUint32)&ShimMsvNoop,            0, "lhgui", NULL },   // CSmsPDU::SetServiceCenterAddressL
+    { "etel",    204,  (TUint32)&ShimEtelCtor,           0, "lhgui", NULL },   // RTelServer::RTelServer
+	{ "etel",    209,  (TUint32)&ShimEtelCtor,           0, "lhgui", NULL },   // RCall::RCall
+	{ "etel",    210,  (TUint32)&ShimEtelCtor,           0, "lhgui", NULL },   // RLine::RLine
+	{ "etel",    211,  (TUint32)&ShimEtelCtor,           0, "lhgui", NULL },   // RPhone::RPhone
+	{ "gsmu",    159,  (TUint32)&ShimSmsToFromAddress,   0, "lhgui", NULL },   // CSmsPDU::ToFromAddress
+	{ "smcm",    42,   (TUint32)&ShimSmsNumAddress,      0, "lhgui", NULL }    // CSmsNumber::Address
+	};
 
 static TInt HostShim_Init()
     {

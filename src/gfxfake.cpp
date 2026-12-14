@@ -8,7 +8,9 @@
 #include "shimreg.h"
 #include "oldrt.h"
 #include "fsshim.h"
+#include "palette256_old.h"
 #include "crashwatch.h"
+#include "hostcaps.h"
 
 static THostLog* gLog = NULL;
 static TUint8* gFb = NULL;              // fake screen memory (KFakeFbHeader bytes, then the pixels)
@@ -336,7 +338,7 @@ static void BitmapDtor(TAny* aThis, TInt aFlags)
         User::Free(aThis);
         }
     }
-
+	
 static TInt BytesPerPixel(TInt aMode)
     {
     switch (aMode)
@@ -408,6 +410,7 @@ static TAny* ShimWsBitmapCtor(TAny* aThis, TAny* /*aSession*/)
     return ShimBitmapCtor(aThis);
     }
 
+
 // ---------------------------------------------------------------------------
 // eikcore 44: CFbsBitmap* CEikonEnv::CreateBitmapL(const TDesC& aFileName, TInt aId): bitmap number aId of a
 // multi-bitmap file (RedHood: 104 of them from \\System\\Apps\\RedHood\\RedHood.mbm, mapped into the game folder).
@@ -430,7 +433,7 @@ static TBool EnsureFbsSession()
 	
 static TInt LoadIntoFake(TUint32* aObj, const TDesC16& aFile, TInt aId)
     {
-    if (!EnsureFbsSession())
+	if (!EnsureFbsSession())
         {
         return KErrCouldNotConnect;
         }
@@ -450,7 +453,14 @@ static TInt LoadIntoFake(TUint32* aObj, const TDesC16& aFile, TInt aId)
         {
         const TSize sz = bm->SizeInPixels();
         const TInt stride = (sz.iWidth * 2 + 3) & ~3;
-        if (sz.iWidth < 1 || sz.iHeight < 1 || sz.iWidth > 2048 || sz.iHeight > 2048)
+		
+		// Keep what the old device would have produced: a 64K file stays 64K (mode 7); everything else stays 4K (mode 10),
+        // which is what games that read the pixel memory themselves (RedHood: DataAddress) expect.
+        const TDisplayMode want = (bm->DisplayMode() == EColor64K) ? EColor64K : EColor4K;
+
+		// was: if (sz.iWidth < 1 || sz.iHeight < 1 || sz.iWidth > 2048 || sz.iHeight > 2048)
+		if (sz.iWidth < 1 || sz.iHeight < 1 || sz.iWidth > 16384 || sz.iHeight > 16384 ||
+			stride * sz.iHeight > 4 * 1024 * 1024)      // cap on memory, not on one side
             {
             r = KErrCorrupt;
             }
@@ -463,20 +473,39 @@ static TInt LoadIntoFake(TUint32* aObj, const TDesC16& aFile, TInt aId)
                 }
             else
                 {
+				// 8-bit files: Belle's EColor256 palette is not the one old games were drawn for (index 30 is magenta
+                // on S60 and green on Belle). Take the raw palette indices and map them with the old table.
+                const TBool pal256 = gCaps.iUseOldPalette && (bm->DisplayMode() == EColor256);
+				TUint8* idx = pal256 ? (TUint8*)User::Alloc(sz.iWidth) : NULL;
                 for (TInt y = 0; y < sz.iHeight; y++)
                     {
                     TPtr8 row(px + y * stride, 0, stride);
-                    bm->GetScanLine(row, TPoint(0, y), sz.iWidth, EColor4K);
+                    if (pal256 && idx)
+                        {
+                        TPtr8 ip(idx, 0, sz.iWidth);
+                        bm->GetScanLine(ip, TPoint(0, y), sz.iWidth, EColor256);   // same mode as the source: raw indices
+                        TUint16* d = (TUint16*)(px + y * stride);
+                        for (TInt x = 0; x < sz.iWidth; x++)
+                            {
+                            const TUint32 c = KOldPalette256[idx[x]];                 // 0x00RRGGBB
+                            d[x] = (TUint16)((((c >> 20) & 0xF) << 8) | (((c >> 12) & 0xF) << 4) | ((c >> 4) & 0xF));   // 4K: 0x0RGB
+                            }
+                        }
+                    else
+                        {
+                        bm->GetScanLine(row, TPoint(0, y), sz.iWidth, want);
+                        }
                     }
+                User::Free(idx);
                 FreeBitmapPixels(aObj);
                 aObj[2] = (TUint32)px;
                 aObj[3] = (TUint32)sz.iWidth;
                 aObj[4] = (TUint32)sz.iHeight;
-                aObj[5] = 10;
+				aObj[5] = (want == EColor64K) ? 7 : 10;
                 }
             }
         }
-    delete bm;
+	delete bm;
     return r;
     }
 
@@ -499,8 +528,8 @@ static TAny* ShimCreateBitmapL(TAny* /*aEnv*/, const TDesC16* aFile, TInt aId)
             }
         if (r == KErrNone)
             {
-            gLog->Logf(_L8("gfx: mbm '%S' id %d -> %dx%d mode 10"), &n, aId, (TInt)b[3], (TInt)b[4]);
-            }
+			gLog->Logf(_L8("gfx: mbm '%S' id %d -> %dx%d mode %d"), &n, aId, (TInt)b[3], (TInt)b[4], (TInt)b[5]);
+			}
         else
             {
             gLog->Logf(_L8("gfx: mbm '%S' id %d failed (%d) -> empty bitmap"), &n, aId, r);
@@ -508,26 +537,8 @@ static TAny* ShimCreateBitmapL(TAny* /*aEnv*/, const TDesC16* aFile, TInt aId)
         }
     return b;
     }
-	
-// fbscli 76: TInt CFbsBitmap::Load(const TDesC&, TInt aId, TBool aShare) -- .mbm loading is not supported:
-// it fails cleanly and the first file names are logged (Cannons' loader function is not reached by any direct call).
-// static TInt gLoadLogs = 0;
-// static TInt ShimBitmapLoad(TAny*, const TDesC16* aFile, TInt aId, TInt)
-    // {
-    // if (gLog && gLoadLogs < 4)
-        // {
-        // gLoadLogs++;
-        // TBuf8<100> n;
-        // if (aFile)
-            // {
-            // n.Copy(aFile->Left(n.MaxLength()));
-            // }
-        // gLog->Logf(_L8("gfx: CFbsBitmap::Load('%S', id %d) not supported -> KErrNotFound"), &n, aId);
-        // }
-    // return KErrNotFound;
-    // }
 
-// fbscli 76: TInt CFbsBitmap::Load(const TDesC& aFileName, TInt aId, TBool aShare). Log(Hic!) loads its gfx
+// fbscli 76: TInt CFbsBitmap::Load(const TDesC& aFileName, TInt aId, TBool aShare). Some games load their gfx
 // this way (the other games go through CEikonEnv::CreateBitmapL / ShimCreateBitmapL). Same loader:
 // LoadIntoFake remaps the old path and decodes bitmap aId with a real v3 CFbsBitmap into the fake bitmap's
 // pixel memory. aShare is irrelevant (the pixels are copied). On failure the fake keeps its previous
@@ -536,7 +547,7 @@ static TInt gLoadLogs = 0;
 static TInt ShimBitmapLoad(TAny* aThis, const TDesC16* aFile, TInt aId, TInt /*aShare*/)
     {
     const TInt r = aFile ? LoadIntoFake((TUint32*)aThis, *aFile, aId) : KErrArgument;
-    if (gLog && gLoadLogs < 4)
+    if (gLog && gLoadLogs < 40)
         {
         gLoadLogs++;
         TBuf8<100> n;
@@ -607,6 +618,21 @@ static void Convert4KTo565(TUint8* aDst, const TUint8* aSrc, TInt aCount)
         {
         d[i] = gLut4k[s[i] & 0xFFF];
         }
+    }
+
+// One pixel between the two stored 16-bit formats (used when a bitmap is copied into a bitmap of the other mode).
+static TUint16 Px4kTo565(TUint16 v)
+    {
+    if (!gLutReady)
+        {
+        BuildLut4k();
+        }
+    return gLut4k[v & 0xFFF];
+    }
+
+static TUint16 Px565To4k(TUint16 v)
+    {
+    return (TUint16)((((v >> 12) & 0xF) << 8) | (((v >> 7) & 0xF) << 4) | ((v >> 1) & 0xF));
     }
 
 // Copies the part (aSx, aSy, aSw x aSh) of the game's bitmap so that its top left corner lands on the
@@ -732,13 +758,6 @@ static TAny* ShimBitmapDeviceNewL(TAny* aBitmap)
     return d;
     }
 
-// bitgdi 23: TInt CFbsDevice::CreateContext(CFbsBitGc*&)
-// static TInt ShimCreateContext(TAny*, TAny** aGc)
-    // {
-    // *aGc = NewFake(0x20, gVtZero);
-    // return *aGc ? KErrNone : KErrNoMemory;
-    // }
-
 // Copies a part of one fake bitmap into another (a context made by CreateContext draws into its device's bitmap).
 // Both must have the same mode (7 or 10); the source part and the destination are clipped.
 static TInt gBmpBlitLogs = 0;
@@ -750,7 +769,7 @@ static void BlitToBitmap(TUint32* aDst, TInt aDx, TInt aDy, const TUint32* aSrc,
         {
         return;
         }
-    if (aDst[5] != aSrc[5] || (aSrc[5] != 7 && aSrc[5] != 10))
+	if ((aSrc[5] != 7 && aSrc[5] != 10) || (aDst[5] != 7 && aDst[5] != 10))
         {
         if (gLog && gBmpBlitLogs < 3)
             {
@@ -774,9 +793,27 @@ static void BlitToBitmap(TUint32* aDst, TInt aDx, TInt aDy, const TUint32* aSrc,
         }
     const TInt ss = (sw0 * 2 + 3) & ~3;
     const TInt ds = (dw * 2 + 3) & ~3;
-    for (TInt y = 0; y < aSh; y++)
+	for (TInt y = 0; y < aSh; y++)
         {
-        Mem::Copy(dp + (aDy + y) * ds + aDx * 2, sp + (aSy + y) * ss + aSx * 2, aSw * 2);
+        const TUint8* srow = sp + (aSy + y) * ss + aSx * 2;
+        TUint8* drow = dp + (aDy + y) * ds + aDx * 2;
+        if (aSrc[5] == aDst[5])
+            {
+            Mem::Copy(drow, srow, aSw * 2);
+            }
+        else
+            {
+            const TUint16* s = (const TUint16*)srow;
+            TUint16* d = (TUint16*)drow;
+            if (aSrc[5] == 10)
+                {
+                for (TInt i = 0; i < aSw; i++) { d[i] = Px4kTo565(s[i]); }
+            }
+            else
+                {
+                for (TInt i = 0; i < aSw; i++) { d[i] = Px565To4k(s[i]); }
+                }
+            }
         }
     }
 
@@ -835,12 +872,208 @@ static TInt ShimCreateContext(TAny* aDevice, TAny** aGc)
     return gc ? KErrNone : KErrNoMemory;
     }
 
+// fbscli 42: void CFbsBitmap::GetPixel(TRgb& aColor, const TPoint& aPixel) const
+// Old ABI: this in r0, TRgb& in r1, const TPoint& in r2.
+// Pre-Symbian-9 TRgb stores 0x00BBGGRR (top byte 0). Out-of-bounds leaves aColor untouched, like real Symbian.
+static void ShimBitmapGetPixel(const TAny* aThis, TUint32* aColor, const TInt* aPixel)
+    {
+    const TUint32* b = (const TUint32*)aThis;
+    if (!b || !aColor || !aPixel)
+        {
+        return;
+        }
+    const TUint8* px = (const TUint8*)b[2];
+    const TInt w = (TInt)b[3];
+    const TInt h = (TInt)b[4];
+    const TInt mode = (TInt)b[5];
+    const TInt x = aPixel[0];
+    const TInt y = aPixel[1];
+		
+    if (!px || x < 0 || y < 0 || x >= w || y >= h)
+        {
+        return;
+        }
+
+    const TInt bpp = BytesPerPixel(mode);
+    const TInt stride = (w * bpp + 3) & ~3;
+    const TUint8* p = px + y * stride + x * bpp;
+
+    TUint32 r = 0, g = 0, bl = 0;
+    switch (mode)
+        {
+        case 7:     // EColor64K (RGB565)
+            {
+            const TUint16 v = *(const TUint16*)p;
+            const TUint32 r5 = (v >> 11) & 0x1FU;
+            const TUint32 g6 = (v >> 5) & 0x3FU;
+            const TUint32 b5 = v & 0x1FU;
+            r  = (r5 << 3) | (r5 >> 2);
+            g  = (g6 << 2) | (g6 >> 4);
+            bl = (b5 << 3) | (b5 >> 2);
+            break;
+            }
+        case 10:    // EColor4K (0x0RGB, used by LoadIntoFake)
+            {
+            const TUint16 v = *(const TUint16*)p;
+            const TUint32 r4 = (v >> 8) & 0xFU;
+            const TUint32 g4 = (v >> 4) & 0xFU;
+            const TUint32 b4 = v & 0xFU;
+            r  = (r4 << 4) | r4;
+            g  = (g4 << 4) | g4;
+            bl = (b4 << 4) | b4;
+            break;
+            }
+        case 8:     // EColor16M (BGR888)
+        case 11:    // EColor16MU (0x00RRGGBB -> B, G, R, 0 in little-endian)
+            bl = p[0];
+            g  = p[1];
+            r  = p[2];
+            break;
+        case 9:     // ERgb (TRgb buffer: 0x00BBGGRR)
+            *aColor = *(const TUint32*)p & 0x00FFFFFFU;
+            return;
+        default:    // EGray256 / 1-bpp fallback
+            r = g = bl = p[0];
+            break;
+        }
+    *aColor = (bl << 16) | (g << 8) | r;
+    }
+
+// cone 202: void CCoeControl::SetExtent(const TPoint& aPosition, const TSize& aSize)
+// Old ABI: this in r0, const TPoint& in r1, const TSize& in r2.
+// Like SetRect (cone 214), the host owns the control geometry and Rect() always answers gW x gH.
+static TInt gSetExtentLogs = 0;
+static void ShimConSetExtent(TAny* aThis, const TInt* aPosition, const TInt* aSize)
+    {
+    if (gLog && gSetExtentLogs < 4 && aPosition && aSize)
+        {
+        gSetExtentLogs++;
+        gLog->Logf(_L8("gfx: CCoeControl::SetExtent(%08x, pos=%d,%d size=%dx%d)"),
+                   (TUint32)aThis, aPosition[0], aPosition[1], aSize[0], aSize[1]);
+        }
+    }
+
+
+// ws32 300: TDisplayMode RWsSession::GetDefModeMaxNumColors(TInt& aColor, TInt& aGray) const
+// Returns the default display mode (gMode) and fills in the max color/gray counts supported.
+static TInt ShimRWsGetDefModeMaxNumColors(const TAny* /*aThis*/, TInt* aColor, TInt* aGray)
+    {
+    TInt colors = 0;
+    TInt grays = 256; // EGray256 is supported alongside color modes on S60 devices
+    switch (gMode)
+        {
+        case 1:  grays = 2;   break;                // EGray2
+        case 2:  grays = 4;   break;                // EGray4
+        case 3:  grays = 16;  break;                // EGray16
+        case 4:  grays = 256; break;                // EGray256
+        case 5:  colors = 16;       break;          // EColor16
+        case 6:  colors = 256;      break;          // EColor256
+        case 7:  colors = 65536;    break;          // EColor64K
+        case 10: colors = 4096;     break;          // EColor4K
+        case 8:  // EColor16M
+        case 9:  // ERgb
+        case 11: // EColor16MU
+        case 12: // EColor16MA
+            colors = 16777216;
+            break;
+        default:
+            colors = 65536;
+            break;
+        }
+    if (aColor)
+        {
+        *aColor = colors;
+        }
+    if (aGray)
+        {
+        *aGray = grays;
+        }
+    return gMode;
+    }
+
+// Per-control focus state (avoids touching CCoeControl's version-dependent iFlags offset).
+// Unknown controls default to ETrue so a game's main view starts focused even without a real CONE stack.
+struct TControlFocusEntry
+    {
+    const TAny* iCtrl;
+    TBool iFocused;
+    };
+
+static const TInt KMaxFocusEntries = 32;
+static TControlFocusEntry gFocusEntries[KMaxFocusEntries];
+static TInt gFocusCount = 0;
+static TInt gFocusNextOverwrite = 0;
+
+static TInt FindFocusEntry(const TAny* aCtrl)
+    {
+    for (TInt i = 0; i < gFocusCount; i++)
+        {
+        if (gFocusEntries[i].iCtrl == aCtrl)
+            {
+            return i;
+            }
+        }
+    return -1;
+    }
+
+// cone 203: void CCoeControl::SetFocus(TBool aFocus, TDrawNow aDrawNow = ENoDrawNow)
+// Old ABI: this in r0, aFocus in r1, aDrawNow in r2.
+static TInt gSetFocusLogs = 0;
+static void ShimConSetFocus(TAny* aThis, TBool aFocus, TInt aDrawNow)
+    {
+    if (!aThis)
+        {
+        return;
+        }
+    const TBool focused = (aFocus != 0);
+    TInt idx = FindFocusEntry(aThis);
+    if (idx < 0)
+        {
+        if (gFocusCount < KMaxFocusEntries)
+            {
+            idx = gFocusCount++;
+            }
+        else
+            {
+            idx = gFocusNextOverwrite;
+            gFocusNextOverwrite = (gFocusNextOverwrite + 1) % KMaxFocusEntries;
+            }
+        gFocusEntries[idx].iCtrl = aThis;
+        }
+    gFocusEntries[idx].iFocused = focused;
+
+    if (gLog && gSetFocusLogs < 4)
+        {
+        gSetFocusLogs++;
+        gLog->Logf(_L8("gfx: CCoeControl::SetFocus(%08x, focus=%d, drawNow=%d)"),
+                   (TUint32)aThis, focused ? 1 : 0, aDrawNow);
+        }
+    }
+
+// cone 114: TBool CCoeControl::IsFocused() const
+// Old ABI: this in r0, returns TBool in r0.
+static TBool ShimConIsFocused(const TAny* aThis)
+    {
+    const TInt idx = aThis ? FindFocusEntry(aThis) : -1;
+    return (idx >= 0) ? gFocusEntries[idx].iFocused : ETrue;
+    }
+
+// ws32 139: TInt RWindowGroup::Identifier() const (for calypso)
+static TInt ShimWindowGroupId(const TAny* /*aThis*/)
+    {
+    return 1;
+    }
+
 static const TShimRegEntry KGfxShimEntries[] =
     {
     { "cone", 3,   (TUint32)&ShimNoop, 0, "gfxfake", NULL },
     { "cone", 40,  (TUint32)&ShimNoop, 0, "gfxfake", NULL },
     { "cone", 197, (TUint32)&ShimNoop, 0, "gfxfake", NULL },
     { "cone", 201, (TUint32)&ShimNoop, 0, "gfxfake", NULL },
+    { "cone", 202, (TUint32)&ShimConSetExtent, 0, "gfxfake", NULL },     // CCoeControl::SetExtent(const TPoint&, const TSize&)
+    { "cone", 203, (TUint32)&ShimConSetFocus, 0, "gfxfake", NULL },     // CCoeControl::SetFocus(TBool aFocus, TDrawNow aDrawNow=ENoDrawNow);  
+    { "cone", 56, (TUint32)&ShimNoop, 0, "gfxfake", NULL },     // CCoeControl::EnableDragEvents()					    
+    { "cone", 114, (TUint32)&ShimConIsFocused, 0, "gfxfake", NULL },     // CCoeControl::IsFocused() const
     { "cone", 315, (TUint32)&ShimNoop, 0, "gfxfake", NULL },
     { "cone", 226, (TUint32)&ShimSystemGc, 0, "gfxfake", NULL },
     { "cone", 231, (TUint32)&ShimWindow, 0, "gfxfake", NULL },
@@ -861,11 +1094,14 @@ static const TShimRegEntry KGfxShimEntries[] =
     { "cone", 160, (TUint32)&ShimControlRect, 0, "gfxfake", NULL },      // CCoeControl::Rect() const
     { "bitgdi", 112, (TUint32)&ShimNoop, 0, "gfxfake", NULL },           // CFbsBitGc::SetDitherOrigin(const TPoint&)
     { "bitgdi", 120, (TUint32)&ShimNoop, 0, "gfxfake", NULL },           // CFbsBitGc::SetShadowMode(int)
-    { "bitgdi", 123, (TUint32)&ShimNoop, 0, "gfxfake", NULL },           // CFbsBitGc::SetUserDisplayMode(TDisplayMode)
+    { "bitgdi", 123, (TUint32)&ShimNoop, 0, "gfxfake", NULL },           // CFbsBitGc::SetUserDisplayMode(TDisplayMode)   
     { "fbscli", 21,  (TUint32)&ShimBitmapDisplayMode, 0, "gfxfake", NULL },    // CFbsBitmap::DisplayMode() const
-    { "fbscli", 76,  (TUint32)&ShimBitmapLoad, 0, "gfxfake", NULL },           // CFbsBitmap::Load(...)
+    { "fbscli", 42,  (TUint32)&ShimBitmapGetPixel, 0, "gfxfake", NULL },    // ()CFbsBitmap::GetPixel
+    { "fbscli", 76,  (TUint32)&ShimBitmapLoad, 0, "gfxfake", NULL },     // CFbsBitmap::Load(...)
+	{ "ws32", 139, (TUint32)&ShimWindowGroupId, 0, "gfxfake", NULL },   // RWindowGroup::Identifier() const
     { "fbscli", 110, (TUint32)&ShimBitmapSizeInPixels, 0, "gfxfake", NULL },   // CFbsBitmap::SizeInPixels() const
-	{ "ws32", 289,   (TUint32)&ShimWsBitmapCtor, 0, "gfxfake", NULL },           // CWsBitmap::CWsBitmap(RWsSession&)
+	{ "ws32", 289,   (TUint32)&ShimWsBitmapCtor, 0, "gfxfake", NULL },           // CWsBitmap::CWsBitmap(RWsSession&)   
+    { "ws32", 300,   (TUint32)&ShimRWsGetDefModeMaxNumColors, 0, "gfxfake", NULL },           // RWsSession::GetDefModeMaxNumColors()
     { "ws32", 58,    (TUint32)&ShimBitmapCreate, 0, "gfxfake", NULL },           // CWsBitmap::Create(const TSize&, TDisplayMode)
     { "eikcore", 44, (TUint32)&ShimCreateBitmapL, 0, "gfxfake", NULL },          // CEikonEnv::CreateBitmapL(const TDesC&, int)
     { "euser", 1071, (TUint32)&ShimRawEventSet, 0, "gfxfake", NULL },

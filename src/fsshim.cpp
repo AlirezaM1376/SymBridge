@@ -228,7 +228,7 @@ static TAny* ShimAppFullName(TUint8* aRet, TAny* /*aApp*/)
 // RFs / RFile / handles through the real v3 API
 // ---------------------------------------------------------------------------
 static TInt gOpLogs[5];                              // Open, Replace, Read, Write, Size
-const TInt KOpLogMax = 4;
+const TInt KOpLogMax = 250;
 
 static TBool LogOp(TInt aOp)
     {
@@ -249,7 +249,7 @@ static TInt ShimFileOpen(RFile* aThis, RFs* aFs, const TDesC* aName, TUint aMode
     {
     TFileName mapped;
     const TDesC* nm = aName;
-    if (RemapOldPath(*aName, mapped))
+	if (FsShim_RemapOldPath(*aName, mapped))
         {
         LogRemap(*aName, mapped);
         nm = &mapped;
@@ -269,7 +269,7 @@ static TInt ShimFileReplace(RFile* aThis, RFs* aFs, const TDesC* aName, TUint aM
     {
     TFileName mapped;
     const TDesC* nm = aName;
-    if (RemapOldPath(*aName, mapped))
+	if (FsShim_RemapOldPath(*aName, mapped))
         {
         LogRemap(*aName, mapped);
         nm = &mapped;
@@ -747,7 +747,7 @@ static const TShimRegEntry KFsShimEntries[] =
     { "avkon", 293, (TUint32)&ShimCompleteWithAppPath, 0, "fsshim", NULL },
     { "apparc", 3,  (TUint32)&ShimAppFullName, 0, "fsshim", NULL },
     { "euser", 172, (TUint32)&ShimHandleClose, 0, "fsshim", NULL }
-    };
+	};
 
 TInt FsShimReg_Init()
     {

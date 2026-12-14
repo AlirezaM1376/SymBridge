@@ -18,6 +18,8 @@ void CrashCrumb(TUint32 aTag, TUint32 aA, TUint32 aB, TUint32 aLr);   // do not 
 // aLogPath: the log file to append to. Call once from the UI thread.
 TInt StartCrashWatch(const TDesC& aLogPath);
 
+void StartPcSampler();      // logging=2 only: samples the UI thread's pc every ms (see "Reading a crash")
+
 // Exit watchdog: if the process is still alive aMillis after this call, log it and kill the process.
 // A frozen teardown can then never leave a hung or background app behind. Call at the start of exit.
 void StartExitWatchdog(TInt aMillis);

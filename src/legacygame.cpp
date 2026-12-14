@@ -17,6 +17,70 @@ static TInt AlignUp(TInt aValue, TInt aTo)
     return (aValue + aTo - 1) & ~(aTo - 1);
     }
 
+// ---------------------------------------------------------------------------
+// Runtime patches of the old game code (applied once, after relocation, before the IAT is linked).
+//
+// Hell Striker: "AddItem" script command, 0x1000FED4 in the original image.
+//   When the item is not in the object database (the puzzle balls), the command builds a temporary item
+//   object on the STACK (constructor 0x1006A764 + zeroing of 0x80..0xC0) and hands it to the player's
+//   "ApplyPickup" (0x10024638). ApplyPickup switches on the type field at +0x78 of that object, and
+//   NOTHING ever initialises it, so it holds whatever the stack contained before:
+//        type 0..4   -> returns, nothing happens        (the ball is lost)
+//        type 5..12  -> HP / Qi / ... effects            (also no inventory add)
+//        type > 12   -> pushes the item id on the player's list at +0x8B8   (what the game needs)
+//   On the original phone the leftover was always big. On this runtime it depends on what the host's own
+//   frames (frame limiter, scheduler) left on the stack, so a swap (RemoveItem, then AddItem) sometimes
+//   removed the carried ball and added nothing.
+//   Fix: the last zeroing store of the temporary, "str r4,[sp,#0xC0]" (never read by anyone: the base
+//   destructor only uses +0x54/+0x60/+0x64 and ApplyPickup only +8/+0x78), becomes "str r3,[sp,#0x78]".
+//   At that point r3 still holds the object's vtable pointer (a code address, far above 12).
+// ---------------------------------------------------------------------------
+struct TCodePatch
+    {
+    const char* iName;
+    TUint32 iOffset;            // from the start of the code image (address - 0x10000000 in the original file)
+    TUint32 iExpect;            // original ARM instruction word; nothing is changed unless it matches
+    TUint32 iNew;
+    };
+
+static const TCodePatch KCodePatches[] =
+    {
+    { "HellStriker 1.0.0, AddItem temp-item type (+0x78 uninitialised)", 0xFF78, 0xE58D40C0 /* str r4,[sp,#0xc0] */,
+                                            0xE58D3078 /* str r3,[sp,#0x78] */ },
+	{ "HellStriker 1.0.1/1.0.2, AddItem temp-item type (+0x7c uninitialised)",
+											0x106EC, 0xE58D40C4 /* str r4,[sp,#0xc4] */, 0xE58D307C /* str r3,[sp,#0x7c] */ },
+	{ "HellStriker 1.0.2: skip etel call watcher ConstructL (keep the object, flag at +24)",
+											0x32494, 0xEB000011 /* bl 0x324e0 */, 0xE1A00000 /* nop (mov r0,r0) */ },
+	};
+
+static void ApplyCodePatches(THostLog& aLog, TUint8* aBase, TInt aCodeSize)
+    {
+    for (TUint i = 0; i < sizeof(KCodePatches) / sizeof(KCodePatches[0]); i++)
+        {
+        const TCodePatch& p = KCodePatches[i];
+        if ((TInt)(p.iOffset + 4) > aCodeSize)
+            {
+            aLog.Logf(_L8("patch: '%s' skipped, offset %x outside the code"), p.iName, p.iOffset);
+            continue;
+            }
+        TUint32* w = (TUint32*)(aBase + p.iOffset);
+        if (*w == p.iNew)
+            {
+            aLog.Logf(_L8("patch: '%s' already applied"), p.iName);
+            }
+        else if (*w == p.iExpect)
+            {
+            *w = p.iNew;
+            aLog.Logf(_L8("patch: '%s' applied at +%x"), p.iName, p.iOffset);
+            }
+        else
+            {
+            aLog.Logf(_L8("patch: '%s' NOT applied, word at +%x is %08x (other build of the game?)"),
+                      p.iName, p.iOffset, *w);
+            }
+        }
+    }
+
 // The shim tables of all subsystems, added to the registry in this order before the image is linked.
 struct TRegStep
     {
@@ -117,6 +181,7 @@ TInt TLegacyGame::Load(THostLog& aLog, RFs& aFs, const TDesC& aAppPath, THostLog
         return err;
         }
 		
+    ApplyCodePatches(aLog, iBase, iImg->iCodeSize);     // must run before the IMB below
     User::IMB_Range(iBase, iBase + total);
     return KErrNone;
     }
@@ -277,6 +342,66 @@ TInt TLegacyGame::CallWsFocusEvent(THostLog& aLog, TBool aGain)
     return reason;
     }
 
+
+// The game's own AppUi::HandleWsEventL (vtable word 3), or 0 when the slot is an inherited framework import thunk.
+TUint32 TLegacyGame::OwnWsEventFn()
+    {
+    const TUint32* v = VTable(iAppUi, 4);
+    if (!v)
+        {
+        return 0;
+        }
+    const TUint32 fn = v[3];
+    if (fn < iLo || fn + 12 > iHi || (fn & 3) != 0)
+        {
+        return 0;
+        }
+    const TUint32* code = (const TUint32*)fn;
+    if (code[0] == 0xE59FC004 && code[1] == 0xE59CC000 && code[2] == 0xE12FFF1C)
+        {
+        return 0;                           // inherited: nothing of the game to call
+        }
+    return fn;
+    }
+
+
+// A key as a window-server event, the way the real CCoeEnv delivers it to AppUi::HandleWsEventL.
+// Old TWsEvent: iType +0, iHandle +4, iTime +8 (8 bytes), event data +16; for a key event the data is the TKeyEvent
+// (iCode +16, iScanCode +20, iModifiers +24, iRepeats +28). iType: 1 EEventKey, 2 EEventKeyUp, 3 EEventKeyDown.
+// HandleWsEventL returns void, so "consumed" is always 1 (the game owns the keyboard).
+TInt TLegacyGame::SendWsKey(THostLog& aLog, const TKeyEvent& aKey, TInt aType, TInt& aConsumed)
+    {
+    aConsumed = 0;
+    const TUint32 fn = OwnWsEventFn();
+    if (!fn)
+        {
+        return KErrNotFound;
+        }
+    static TBool announced = EFalse;
+    if (!announced)
+        {
+        announced = ETrue;
+        aLog.Logf(_L8("key: delivered as window-server events to the game's HandleWsEventL (fn=%08x)"), fn);
+        }
+    TUint32 ev[16];
+    Mem::FillZ(ev, sizeof(ev));
+    ev[0] = (TUint32)aType;
+    ev[4] = aKey.iCode;
+    ev[5] = aKey.iScanCode;
+    ev[6] = aKey.iModifiers;
+    ev[7] = aKey.iRepeats;
+    TInt res = 0;
+    const TInt reason = TOldRt::CallArgs((TAny*)fn, (TInt)iAppUi, (TInt)ev, 0, 0, res);   // control argument = NULL
+    if (reason != KErrNone)
+        {
+        aLog.Logf(_L8("key: old AppUi::HandleWsEventL(type %d, scan 0x%x) left with %d"), aType, aKey.iScanCode, reason);
+        return reason;
+        }
+    aConsumed = 1;
+    return KErrNone;
+    }
+
+
 // Keys: if the game overrides CCoeAppUi::HandleKeyEventL (AppUi vtable word 8) it gets the event; otherwise the
 // controls the game put on the stack (CCoeAppUi::AddToStackL, captured by ctlreg.cpp)
 // get OfferKeyEventL (CCoeControl vtable word 3), highest priority first. Captain Dynamo handles key DOWN
@@ -292,6 +417,21 @@ TInt TLegacyGame::OfferKey(THostLog& aLog, const TKeyEvent& aKey, TInt aType, TI
         {
         return KErrNotReady;
         }
+
+    // The game has no key handler of the framework kind (no HandleKeyEventL override, no control on the stack) but
+    // overrides HandleWsEventL: it reads its keys from the window-server events (Calypso).
+    if (!KeysViaAppUi() && CtlReg_StackCount() == 0 && OwnWsEventFn() != 0)
+        {
+        return SendWsKey(aLog, aKey, aType, aConsumed);
+        }
+    /***
+    Games that have a stacked control or a HandleKeyEventL override (Candy, Captain Dynamo, RedHood...) are not affected:
+  the new branch needs all three conditions, so their baselines do not change.
+  lhgui.cpp needs NO change: down/up already go through OfferKey, and ReleaseKeys (key-up on focus loss) too.
+  Expected log line on the first key: "key: delivered as window-server events to the game's HandleWsEventL (fn=018230bc)"
+
+    ***/
+
     return CtlReg_AppUiKey(aLog, iAppUi, aKey, aType, aConsumed);
     }
 
