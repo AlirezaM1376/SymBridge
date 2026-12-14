@@ -32,6 +32,8 @@ numbering as step0's `own`/`slot_imports`.)
 | `CCoeEnv` +0x3c = `iScreen` | general (games read it right after `CCoeEnv::Static()`) |
 | `CCoeEnv` +0x18 = the AppUi | general, see the `CCoeEnv` +0x18 row in section 2 |
 | Exit state: `tls+0x60` -> block, state word at `+0x20` = 3 | **Captain Dynamo and similar games by same developer**. It is the *default* of the profile keys, not a fact about old games (see 5) |
+| 256-colour palette (`EColor256`): S60 3rd and Symbian^3/Belle use **different** tables | **general**: every old game with 8-bit `.mbm` art; fixed once in the host (section 4) |
+| `GetPixel` result layout `0x00BBGGRR` (red in the low byte, top byte 0) | **general**: the old `TRgb`; v3 `Internal()` has alpha `0xff` in the top byte |
 
 ## 2. Framework object layouts (old side)
 
@@ -80,7 +82,10 @@ numbering as step0's `own`/`slot_imports`.)
 | graphics context: word **48** `BitBlt(const TPoint&, const CFbsBitmap*)`, word **49** `BitBlt(.., const TRect&)`; the point and the rect are passed **by reference** (r1, r3) | `gfxfake.cpp:ShimGcBitBlt/ShimGcBitBlt3` | "see the CBitmapContext vtable in e32/gdi.h" | **SDK**; **RUN** |
 | graphics context: word **56** `DrawBitmap(const TRect&, const CFbsBitmap*)` (scaled draw) | `gfxfake.cpp` (gVtGc) | RedHood calls it | **RUN** (RedHood) |
 | `CreateContext` on a bitmap device: the device object (`gVtDevice`: word 3 `DisplayMode`, word 4 `SizeInPixels`) has the bitmap in **word 1** of the object; the context (`gVtBmpGc`) copies it to its own **word 1**, and drawing goes into that bitmap. A context for any other device is `gVtZero` (every word returns 0, first calls logged) | `gfxfake.cpp:ShimCreateContext` | host-defined facade | **RUN** (RedHood) |
-| `CreateBitmapL` / `.mbm` loading: real `CFbsBitmap::Load(path, id)` + `GetScanLine(row, TPoint(0, y), width, EColor4K)` into the fake bitmap, which gets **mode 10**. Needs an `RFbsSession` in every game thread that loads | `gfxfake.cpp:LoadIntoFake`, `EnsureFbsSession` | the phone's own decoder | **RUN** (RedHood, Crystal) |
+| `CreateBitmapL` / `CFbsBitmap::Load` / `.mbm` loading: real `CFbsBitmap::Load(path, id)` into the fake bitmap, which gets **mode 7** if the file's bitmap is 64K and **mode 10** (4K) otherwise. Rows come from `GetScanLine(row, TPoint(0, y), width, want)`; **8-bit (`EColor256`) files are the exception**: the raw palette indices are read (`GetScanLine` into `EColor256`) and mapped through `KOldPalette256` (next row). Needs an `RFbsSession` in every game thread that loads | `gfxfake.cpp:LoadIntoFake`, `EnsureFbsSession` | the phone's own decoder | **RUN** (RedHood, OwnGoal, Calypso) |
+| **`EColor256` palette**: S60 3rd starts `000000, ffffcc, ffff99, ...` (index 30 = `ff00ff` magenta, 255 = `ffffff`); Symbian^3/Belle starts with a 6x6x6 cube `000000, 330000, 660000, ...` (index 30 = `00ff00` **green**), then greys and tints. Only 0 and 255 agree. Old games and their `.mbm` files assume the S60 table (Calypso: index 30 is its colour key `0x00ff00ff`). The host maps raw indices with `KOldPalette256` when `gCaps.iUseOldPalette` is set (the OS palette differs, section 11). **If wrong:** 8-bit art in wrong colours, and a game that scans for its colour key finds none (Calypso: the font-strip builder returned its error code and the game died with KERN-EXEC 3 on Belle) | `gfxfake.cpp:LoadIntoFake`, `palette256_old.h`, `hostcaps.cpp:OsPaletteIsOld` | two device dumps of `TRgb::Color256(i)` (`palette256_s60v3.txt`, `palette256_belle.txt`) compared; the game compares its pixels against the colour key converted to 565 | **RUN** (Calypso on Belle and S60v3); the game's expectation **BIN** (1 game) |
+| Old `.mbm` files (EKA1 multi-bitmap: UID1 `0x10000037`, UID2 `0x10000042`, UID3 0; Calypso: 51 bitmaps, 8 bpp with compression 0 or byte RLE 1, 12 bpp with compression 2) are decoded by the **real v3** `CFbsBitmap::Load`; the host does not parse them. | `gfxfake.cpp:LoadIntoFake` | header decoded with a script from Calypso's `calypso.mbm` | **RUN** (Calypso on S60v3 and Belle) |
+| `CFbsBitmap::GetPixel(TRgb&, const TPoint&)` (fbscli 42): this r0, `TRgb&` r1, `const TPoint&` r2 (by reference). The result is the old layout **`0x00BBGGRR`**; a v3 `TRgb::Internal()` has alpha `0xff` on top, so never copy one across. Out of bounds leaves the colour untouched. Source modes 7, 10, 8/11, 9 are decoded, anything else is read as grey | `gfxfake.cpp:ShimBitmapGetPixel` | Calypso's pixel code masks the **low byte as red** (`and r3,r1,#0xf8` ... for 565) | **BIN** (the byte order, 1 game); **RUN** |
 | a frame reaches the screen only if the **fake screen mode == 7** and the bitmap mode is **7 or 10** (10 is converted with `Convert4KTo565`) | `gfxfake.cpp:BlitToScreen` | host rule | **RUN**. The profile key `display_mode` sets the screen mode |
 | fake `CFbsBitmap` (also what `CWsBitmap` creates): **0x18 bytes**; **+8 pixels, +0xc width, +0x10 height, +0x14 display mode**; vtable `gVtBitmap`, word 2 = destructor | `gfxfake.cpp:ShimBitmapCtor/ShimBitmapCreate` | the size is the game's allocation | size **BIN**; the field positions are **host-defined** (the old code only uses the object through imports) |
 | old code may write up to **4096 bytes past the bitmap** | `gfxfake.cpp:KBitmapSlack` | found with MagicPuz ("~1 row"), comment | **RUN** |
@@ -101,6 +106,7 @@ numbering as step0's `own`/`slot_imports`.)
 | key scan codes of the Captain Dynamo handler (`0x0e` left ... `0xa5` right softkey) | comment in `legacygame.cpp:OfferKey` | - | information only, the host passes scan codes unchanged |
 | key plain | profile key (only used for Snails game) | 0 as default (1 = the control-stack route also gets the plain EEventKey) | **GAME**; Snails |
 | auto_cmd (command id sent once to the game's AppUi::HandleCommandL after start-up) | profile key (only used for Snails game) | 0=none as default, 1 for Snails | **GAME**; Snails |
+| `belle_fixes` (profile key) | `hostcaps.cpp:HostCaps_Init` | `-1` = auto (decided by the marker file, section 11); `0` = behave like a pre-Symbian^3 phone; `1` = behave like Symbian^3+, which also forces the 8-bit palette mapping on an S60v3 phone (proves the table gives the same picture there) | **GAME** (a per-phone test switch) |
 
 **The stop-state trick is the one to look at first on a second game.** It reads and **writes** through a pointer that comes out of the game's own memory. A game with a different layout must have `stop_state_tls=0` in its profile; the host logs `exit trick applied (tls .., block ..): state a -> b` or `exit trick not applied` so the log shows which happened.
 
@@ -119,7 +125,7 @@ numbering as step0's `own`/`slot_imports`.)
 | `TCallBack` by value = two registers (r1:r2) | cookbook pattern 5 | **RUN** |
 | TMdaAudioDataSettings rate/channel constants: the same values in v2 and v3 (e.g. 8000 Hz = 0x10 ... 96000 Hz = 0x20000; mono 0x02000000, stereo 0x04000000) | `audioshim.cpp:CapsToRate/RateToCaps`, `VSetAudioPropertiesL` | **CODE** ("the same values in v2 and v3"); **RUN** (Atomanic) |
 | old `TThreadPriority` values -30..30 and 100..500 are renumbered in v3 | `threadshim.cpp:ShimThreadSetPriority` | **CODE**; **RUN** |
-| old heap memory is **zero** when the game gets it (old code never initialises some fields) | `memshim.cpp:ShimAllocL`, `ShimBuiltinNew`, `ShimCBaseNewL` use `User::AllocZ` | **RUN** (Qwak on Belle died without it; S60 3rd happened to work) |
+| old heap memory is **zero** when the game gets it (old code never initialises some fields). The host guarantees it with `User::AllocZ` in `memshim.cpp:ShimAllocL`, `ShimBuiltinNew`, **only when `gCaps.iSymbian3Plus`** (Belle's heap hands out reused memory; S60 3rd happened to work without it) | `memshim.cpp` | **RUN** (Qwak on Belle died without it; every game still runs on S60v3 without it) |
 | old exceptions are signals: `RThread::SetExceptionHandler` / `RaiseException` | `threadshim.cpp` (a real active object in the game thread delivers the signal); game threads are created with **no own heap** (they share the creator's) | **RUN** (Qwak) |
 
 ## 7. The old image format (E32Image, pre-Symbian-9)
@@ -139,7 +145,7 @@ numbering as step0's `own`/`slot_imports`.)
 | constant | where | why it is there |
 |---|---|---|
 | trap/trace stub = **13 words / 52 bytes** | `iatfill.h:KIatStubSize`, `iatfill.cpp:MakeStub` | the host's own code, see the cookbook 1.1 |
-| call helpers (`KSetJmpCode`, `KLongJmpCode`, `KCall1Code`, `KCallACode`, `KTrapCode`) | `oldrt.cpp` | hand-assembled ARM, 4 registers pushed so that `sp` stays 8-aligned for the callee |
+| call helpers (`KSetJmpCode`, `KLongJmpCode`, `KCall1Code`, `KCallACode`, `KTrapCode`) | `oldrt.cpp` | hand-assembled ARM, KCall1Code/KCallACode: push {r4-r12,lr}, saves every callee-saved register and keeps sp 8-aligned; KTrapCode: 4 registers pushed. (`sp` stays 8-aligned for the callee) |
 | `KMaxOldThreads` 8, `KMaxActive` 16, `KMaxSched` 8, `KMaxDerivedIdle` 8, `KMaxParse` 128, `KMaxBufs` 8, `KMaxSlots` 8, `KSigQueue` 8, `KMax` 16 (ctlreg) | the files named | table sizes, not layouts. A full table logs `FAILED` or is ignored; size them for the games in `games\` |
 | `KIatStubHitReason` -9999, `KHostExitLeave` -9001 | `iatfill.h`, `lhgui.cpp` | old leave codes the host invents; they must not collide with Symbian error codes |
 
@@ -161,9 +167,23 @@ numbering as step0's `own`/`slot_imports`.)
 - `gFakeEnv` is zero except +0x3c: any game that reads another `CCoeEnv` field and **uses** it (not just passes it on) is unknown territory. 7 games read +0x18 and pass it to `CEikAppUi::Application()`, which the host ignores.
 - `HandleCommandL` on a game that does not override it (Candy) with `softkey_*_cmd` set.
 - Thumb-state games (`CtlReg_IsImportThunk` and the exact-word test in `CallWsFocusEvent` know only ARM thunks). All supported games are ARM (step0 `mode: arm`, 16-byte thunks).
-- Bitmap **masks** and alpha: not implemented (`ShimBitmapLoad`, fbscli 76, still not impemented compleletely; loading goes through the
-  device decoder only for `CreateBitmapL`).
+- Bitmap **masks** and alpha: not implemented (both `CreateBitmapL` and `CFbsBitmap::Load`, fbscli 76, decode only the colour bitmap, through `LoadIntoFake`).
+- The 8-bit palette table was dumped from **two** S60 3rd phone (Nokia N86 & E5); other S60 3rd phones, S60 5th Edition and the 4-bit/grey palettes were not dumped. `iOsPaletteIsOld` checks the 256-colour palette at run time, nothing else.
+- 8-bit sources are stored as **4K (mode 10)**, not as indices: nearly all old-palette entries are exact in 4 bits, except the blue gradient (`d6dbff`, `bdc2ff`, ...). A game that reads an 8-bit bitmap's memory directly (`DataAddress`) would get 4K words, not indices: no such game is known.
+- The marker file (`Z:\system\install\Series60v5.2.sis`) only separates "S60 3rd/5.0/5.1" from "Symbian^3, Anna, Belle". Symbian^3 vs Anna vs Belle are not told apart.
 - `RSystemAgent::GetState` (Rodland): not implemented.
 - Which `CArrayFixBase` offsets other games read inline (only +4 and the size 24 are known, from RedHood).
 - Games with an Eikon menu in their `.rsc` (RedHood: commands 1, 2, 3, 0xBC1): the host sends one command per softkey and
   shows no menu.
+  
+## 11. Platform-dependent behaviour (`hostcaps.cpp`)
+
+One struct, `gCaps`, filled once at start-up by `HostCaps_Init`; the start-up log has a `caps:` line. A fix that can be **probed directly** is probed; a fix that only has a "Belle does X" reason keys on `iSymbian3Plus`.
+
+| flag | decided by | used for |
+|---|---|---|
+| `iSymbian3Plus` | the ROM file `Z:\system\install\Series60v5.2.sis` exists (the S60 5.2 platform stub: Symbian^3, Anna, Belle); profile key `belle_fixes` overrides (`0` off, `1` on) | zero-filled allocation in `memshim.cpp` |
+| `iOsPaletteIsOld` | probe: all 256 `TRgb::Color256(i)` equal `KOldPalette256` (no OS check) | input of `iUseOldPalette` |
+| `iUseOldPalette` | auto: `!iOsPaletteIsOld`; `belle_fixes=1` forces it on, `0` off | the 8-bit mapping in `LoadIntoFake` |
+
+Adding a platform fix: add a flag to `THostCaps`, set it in `HostCaps_Init`, read it where the fix is, and add a row here and the symptom in the section it belongs to.

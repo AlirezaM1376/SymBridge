@@ -29,6 +29,9 @@ public:
 
     TInt CallWsFocusEvent(THostLog& aLog, TBool aGain);  // old AppUi::HandleWsEventL(EEventFocusGained / EEventFocusLost)
 
+    TUint32 OwnWsEventFn();   // the game's own HandleWsEventL (AppUi word 3), 0 = inherited
+    TInt SendWsKey(THostLog& aLog, const TKeyEvent& aKey, TInt aType, TInt& aConsumed);
+
     // Forwards a key event the way the framework does: to the AppUi's HandleKeyEventL (vtable word 8) if the
     // game overrides it, else to the controls it put on the stack (their OfferKeyEventL, vtable word 3).
     // aType is the TEventCode (3 = key down, 2 = key up, 1 = key). Returns KErrNone and the old result

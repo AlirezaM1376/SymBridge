@@ -833,7 +833,10 @@ Numbered so that other chapters can point at them. Each one says what you will s
     `FsShim_RemapOldPath` adds `C:` to a name that has none before it does. Every shim that opens a game file (also the
     graphics loader in `gfxfake.cpp`) must go through it. A log line `fs: fopen 'c:\...' -> 'E:\symbridge\...'` shows the result.
  
-27. **Writing a decoder the phone already has.** The `.mbm` loader of RedHood/Crystal-type games does not parse the file:
+27. Old code may return with callee-saved registers changed. Symptom: crash in host code right after the game's function returns, with a fault address like garbage − small offset.
+    Rule: every host→old call helper saves r4–r12. Reference: SDancer/HellStriker.
+ 
+28. **Writing a decoder the phone already has.** The `.mbm` loader of RedHood/Crystal-type games does not parse the file:
     `gfxfake.cpp:LoadIntoFake` calls the real v3 `CFbsBitmap::Load` and copies the rows with `GetScanLine` (4K colour) into the
     fake bitmap. It needs an `RFbsSession` in **every game thread** that loads (`EnsureFbsSession`). Prefer the system
     function wherever the old and the new data format are the same; write your own only if the system one cannot do it.
