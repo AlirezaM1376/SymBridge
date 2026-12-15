@@ -16,7 +16,6 @@ its own scaling, key handling and sound.
 
 ![](images/RedHood_E7.jpg "RedHood on Nokia E7")
 ![](images/HellStriker_N86.png "Hell Striker on Nokia N86")
-![](images/Qwak_603.jpg "Qwak on Nokia 603")
 
 ## How it works
 
