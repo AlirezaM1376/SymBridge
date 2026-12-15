@@ -7,6 +7,7 @@ EPOCSTACKSIZE   0x10000
 EPOCHEAPSIZE    0x20000 0x1000000
 
 SOURCEPATH      ..\src
+SOURCE          hostcaps.cpp
 SOURCE          lhgui.cpp
 SOURCE          hostlog.cpp
 SOURCE          legacyimage.cpp
@@ -48,7 +49,7 @@ END
 USERINCLUDE     ..\src ..\data
 SYSTEMINCLUDE   \epoc32\include
 
-LIBRARY         euser.lib efsrv.lib hal.lib
+LIBRARY         euser.lib efsrv.lib hal.lib bafl.lib apgrfx.lib mediaclientimage.lib
 LIBRARY         apparc.lib cone.lib eikcore.lib	avkon.lib gdi.lib
 LIBRARY         ws32.lib bitgdi.lib fbscli.lib mediaclientaudiostream.lib
 
