@@ -17,7 +17,7 @@ stop_state_value=3
 # Safeguard: ignore this profile if the .app is a different build (header code size of this one).
 #match_code_size=0
 
-#link_report=0
+#link_report=1
 #keys_plain=0
 #auto_cmd=0
 
