@@ -1,0 +1,30 @@
+SymBridge GUI start
+build: 1.1.0 Dec 13 2026 20:39:52
+OS version 2.0 build 1602
+client rect 0,0 - 240,320
+locator: E:\symbridge has 6 game(s); chosen 'E:\symbridge\Calypso\calypso.app' uid3=20004510 (autostart)
+profile: default.prf -> 0, 20004510.prf -> 0 (applied)
+profile: screen 176x208 mode 7, thread stack min 10000, high priority as 0, link_report=0
+profile: exit trick tls=60 field=20 value=0 (tls 0 = off)
+profile: overrides show_fps=-1 max_fps=60 softkeys=-1/-1 belle_fixes=-1 (-1 = not set)
+profile: keys_plain=0
+profile: lead_site=0
+game: chunk 01800000, relocate -> 0 applied=1781 outside=0
+shim registry: 14 tables, 348 entries, 0 problems
+link: IAT sanity ok, 252 slots match the import ordinals
+link: direct=26 shim=130 trap=96 (total 252)
+link: trap apparc (3): 6 27 71 
+link: trap avkon (11): 750 802 803 805 1205 1206 1234 1254 1267 1348 1352 
+link: trap cone (33): 28 29 33 66 72 74 84 85 87 90 95 96 100 101 138 139 143 147 153 173 177 185 187 200 208 221 255 256 276 292 293 312 314 
+link: trap eikcore: 20 30 31 40 48 49 51 52 64 65 66 68 71 74 75 76 80 81 82 84 86 100 116 121 122 124 130 133 134 142 143 144 146 147 149 150 151 155 157 161 179 198 200 
+link: trap eikcore (49): 204 206 226 253 264 290 
+game: app=0070f7f8 doc=00705a18 appui=0070fbb0
+config: 'E:\symbridge\Calypso\configs.cfg' scale_mode=3 scale_key=196 show_fps=1 max_fps=70 softkeys=0/0 logging=1
+config: in effect show_fps=1 max_fps=60 softkeys=0/0
+hits: 0 unresolved imports were reached
+gfx: total frames 673 in 23473 ms
+SUMMARY uid3=20004510 imports=252 direct=26 shim=130 trap=96 reached=0 frames=673 exit=normal secs=23
+thread: game thread(s) ended by themselves after 0 ms
+exit: game thread 1 (1 = ended by itself, 0 = will be killed)
+exit: game threads shut down
+CRASHWATCH: UI thread exit type=0 (0=kill 1=terminate 2=panic) category=Kill reason=0

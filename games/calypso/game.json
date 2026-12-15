@@ -1,0 +1,24 @@
+{
+  "id": "calypso",
+  "name": "Calypso",
+  "uid3": "20004510",
+  "app_file": "calypso.app",
+  "status": "plays",
+  "profile": "20004510.prf",
+  "notes": "",
+  "versions": [
+    {
+      "id": "main",
+      "map": "map.csv",
+      "notes": "",
+      "baseline": "baseline.log",
+      "expect": {
+        "imports": 252,
+        "direct": 26,
+        "shim": 130,
+        "trap": 96,
+        "reached": 0
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "app_file": "SDancer.app",
   "status": "menu",
   "profile": "03510510.prf",
-  "notes": "",
+  "notes": "for version 1.0.2",
   "versions": [
     {
       "id": "main",
@@ -19,6 +19,11 @@
         "trap": 96,
         "reached": 0
       }
+    },
+    {
+      "id": "alt",
+      "map": "map.alt.csv",
+      "notes": "for version 1.0.1 of the game"
     }
   ]
 }
