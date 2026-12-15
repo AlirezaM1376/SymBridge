@@ -8,7 +8,7 @@ S60 3rd Edition application that **loads the old binary itself**, relocates it, 
 with its own code or with the real S60 3rd Edition function. The game runs as it did on the old phone, on the new hardware, with
 its own scaling, key handling and sound.
 
-> **Status:** early, but working. 25 games play; see [Supported games](#supported-games) for the list.
+> **Status:** early, but working. 27 games play; see [Supported games](#supported-games) for the list.
 > The project is a hobby preservation effort. Expect rough edges.
 > While 90% of the code-base written by AI, the other parts including plannings, code reviewing, buldings, and testings done manually by human.
 
@@ -70,12 +70,13 @@ Each game's analysis, import map and reduced device log are in [`games/`](games/
 | Aqua Blocks | Plays |
 | Aqua Blocks Plus | Plays |
 | Atomanic | Plays |
+| Calypso | Plays |
 | Cannon Fodder | Plays |
-| Cannons | plays |
+| Cannons | Plays |
 | Captain Dynamo | Plays |
 | Crystal Cavein | Plays |
 | Fireball | Plays |
-| Hell Striker | Menus |
+| Hell Striker | Plays |
 | Jewel Master | Plays |
 | MagicPuz | Plays |
 | Nebulus | Plays |
