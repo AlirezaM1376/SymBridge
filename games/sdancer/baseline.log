@@ -1,32 +1,445 @@
+crash watch thread -> 0
 SymBridge GUI start
-build: 1.1.0 Nov  8 2026 01:03:58
+build: 1.1.0 Dec 15 2026 22:12:23
 OS version 2.0 build 1602
+heap: size 130952 max 16777216
+free RAM start=162283520
 client rect 0,0 - 320,240
-locator: E:\symbridge has 6 game(s); chosen 'E:\symbridge\SDancer\SDancer.app' uid3=03510510 (autostart)
+CreateLocalCode in GUI process -> 0
+container created and on stack
+locator: E:\symbridge has 9 game(s); chosen 'E:\symbridge\Hellstriker\sdancer.app' uid3=03510510 (autostart)
 profile: default.prf -> 0, 03510510.prf -> -1 (not applied)
-profile: screen 176x208 mode 7, thread stack min 10000, high priority as 0, link_report=1
+profile: screen 176x208 mode 7, thread stack min 10000, high priority as 0, link_report=0
 profile: exit trick tls=60 field=20 value=3 (tls 0 = off)
-profile: overrides show_fps=-1 max_fps=-1 softkeys=-1/-1 (-1 = not set)
+profile: overrides show_fps=-1 max_fps=-1 softkeys=-1/-1 belle_fixes=-1 (-1 = not set)
 profile: keys_plain=0
-game: chunk 01800000, relocate -> 0 applied=3113 outside=0
-shim registry: 14 tables, 288 entries, 0 problems
-link: IAT sanity ok, 219 slots match the import ordinals
-link: direct=9 shim=114 trap=96 (total 219)
+profile: lead_site=0
+caps: marker=0 Symbian3Plus=0 osPaletteOld=1 useOldPalette=0 override=-1
+game: read 879596 bytes
+game: chunk 01800000, relocate -> 0 applied=3440 outside=0
+shim registry: 14 tables, 348 entries, 0 problems
+link: IAT sanity ok, 264 slots match the import ordinals
+link: direct=11 shim=137 trap=116 (total 264)
 link: trap apparc (3): 6 27 71 
 link: trap avkon (8): 750 802 803 805 1254 1267 1348 1352 
+link: trap commdb (6): 18 19 27 31 45 50 
 link: trap cone (33): 28 29 33 54 66 72 74 84 85 87 90 95 96 100 101 138 139 147 153 173 177 185 187 200 208 221 255 256 276 292 293 312 314 
 link: trap eikcore: 20 30 31 40 48 49 51 52 64 65 66 68 71 74 75 76 80 81 82 84 86 100 116 121 122 123 124 125 127 130 133 134 142 143 144 146 147 149 150 151 155 157 161 
 link: trap eikcore (52): 179 198 200 204 206 226 253 264 290 
-game: app=00711c88 doc=00705bd0 appui=007117d0
-thread: game thread running fn=01822fa4 param=00808a5c
-config: 'E:\symbridge\SDancer\configs.cfg' scale_mode=3 scale_key=196 show_fps=0 max_fps=0 softkeys=0/0 logging=2
+link: trap etel (14): 26 27 29 55 56 72 74 98 102 120 121 152 153 191 
+patch: 'HellStriker 1.0.0, AddItem temp-item type (+0x78 uninitialised)' NOT applied, word at +ff78 is e1d330d0 (other build of the game?)
+patch: 'HellStriker 1.0.1/1.0.2, AddItem temp-item type (+0x7c uninitialised)' applied at +106ec
+patch: 'HellStriker 1.0.2: skip etel call watcher ConstructL (keep the object, flag at +24)' applied at +32494
+calling NewApplication (fn=0188231c arg=00000000)
+  returned 007e9bf0
+calling CreateDocumentL [vt+14] (fn=01882354 arg=007e9bf0)
+  returned 00705bd0
+calling CreateAppUiL [vt+19] (fn=018823b0 arg=00705bd0)
+  returned 00711ce8
+game: app=007e9bf0 doc=00705bd0 appui=00711ce8
+gfx: fake screen memory at 007e9e20 (176x208, mode 7)
+fs: real fopen = 806c4581 (estlib ordinal 140, load 0)
+fs: AppFullName will answer 'E:\symbridge\Hellstriker\sdancer.app'
+--- old AppUi::ConstructL (trace mode) ---
+calling AppUi::ConstructL [vt+15] (fn=01882448 arg=00711ce8)
+thread: Create('Audio_0001', fn=0182a20c, stack 10000 (old 2000), old heap 00000000, ptr 00000000, type 0) -> 0
+thread: SetPriority(old 30), clamped=1
+thread: SetInitialParameter(00852d3c) -> 0
+thread: Resume
+thread: game thread running fn=0182a20c param=00852d3c
+cleanup: CTrapCleanup::New answered with a fake object
+msgs: CMsvSession::OpenSyncL -> fake session 008e5418
+sched: CActiveScheduler ctor old=008e5480 real=008e54a8
+gfx: ScreenInfo -> screen=007e9e20 176x208
+sched: Install(old=008e5480) real=008e54a8
+fs: CompleteWithAppPath -> 'E:\symbridge\Hellstriker\'
+fs: Open('E:\symbridge\Hellstriker\common\basefont.bin', mode 100) -> 0
+audio: CMdaAudioOutputStream::NewL(observer 008c1214) -> facade 00aa6460, real stream 1
+fs: Read(len 4) -> 0, got 4 bytes
+audio: Open
+fs: Read(len 2) -> 0, got 2 bytes
+audio: Open: real stream 1, game props 0 (8000 Hz, 1 ch)
+fs: Read(len 360) -> 0, got 360 bytes
+fs: CompleteWithAppPath -> 'E:\symbridge\Hellstriker\'
+sched: Start (entering the real loop)
+fs: Open('E:\symbridge\Hellstriker\ui.s3dpak', mode 0) -> -1
+audio: real MaoscOpenComplete(0), useReal=1 shutdown=0 queued=0 tick=12558246
+fs: CompleteWithAppPath -> 'E:\symbridge\Hellstriker\'
+audio: REAL stream open: 8000 Hz, 1 ch, volume 5/10, 0 buffers flushed
+fs: Open('E:\symbridge\Hellstriker\ui\yidong_1.s3dtex', mode 0) -> 0
+audio: game WriteL len=800 (open done 1, real 1)
+fs: Seek(mode 3, pos 0) -> 0, new pos 73232
+audio: real stream properties 8000 Hz, 1 ch -> 0
+fs: Seek(mode 2, pos 0) -> 0, new pos 73232
+fs: Seek(mode 1, pos 0) -> 0, new pos 0
+fs: Read(len 73232) -> 0, got 73232 bytes
+fs: CompleteWithAppPath -> 'E:\symbridge\Hellstriker\'
+fs: Open('E:\symbridge\Hellstriker\ui\yidong_2.s3dtex', mode 0) -> 0
+fs: Seek(mode 3, pos 0) -> 0, new pos 33456
+audio: game WriteL len=800 (open done 1, real 1)
+fs: Seek(mode 2, pos 0) -> 0, new pos 33456
+audio: game WriteL len=800 (open done 1, real 1)
+fs: Seek(mode 1, pos 0) -> 0, new pos 0
+audio: game WriteL len=800 (open done 1, real 1)
+fs: Read(len 33456) -> 0, got 33456 bytes
+audio: game WriteL len=800 (open done 1, real 1)
+fs: CompleteWithAppPath -> 'E:\symbridge\Hellstriker\'
+audio: game WriteL len=800 (open done 1, real 1)
+fs: Open('E:\symbridge\Hellstriker\ui\beijing.s3dtex', mode 0) -> 0
+audio: game WriteL len=800 (open done 1, real 1)
+fs: Read(len 105094) -> 0, got 105094 bytes
+audio: game WriteL len=800 (open done 1, real 1)
+fs: CompleteWithAppPath -> 'E:\symbridge\Hellstriker\'
+audio: game WriteL len=800 (open done 1, real 1)
+fs: Open('E:\symbridge\Hellstriker\ui\xuankuang.s3dtex', mode 0) -> 0
+audio: game WriteL len=800 (open done 1, real 1)
+fs: CompleteWithAppPath -> 'E:\symbridge\Hellstriker\'
+fs: Open('E:\symbridge\Hellstriker\ui\banquan.s3dtex', mode 0) -> 0
+fs: CompleteWithAppPath -> 'E:\symbridge\Hellstriker\'
+fs: Open('E:\symbridge\Hellstriker\ui\logo.s3dtex', mode 0) -> 0
+fs: CompleteWithAppPath -> 'E:\symbridge\Hellstriker\'
+fs: Open('E:\symbridge\Hellstriker\ui\bai.s3dtex', mode 0) -> 0
+fs: CompleteWithAppPath -> 'E:\symbridge\Hellstriker\'
+audio: game WriteL len=800 (open done 1, real 1)
+fs: Open('E:\symbridge\Hellstriker\ui\zhubiaoti.s3dtex', mode 0) -> 0
+fs: CompleteWithAppPath -> 'E:\symbridge\Hellstriker\'
+fs: Open('E:\symbridge\Hellstriker\ui\black.s3dtex', mode 0) -> 0
+fs: CompleteWithAppPath -> 'E:\symbridge\Hellstriker\'
+fs: Open('E:\symbridge\Hellstriker\ui\daoba.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\guangbiao_3.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\new game.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\load game.s3dtex', mode 0) -> 0
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+fs: Open('E:\symbridge\Hellstriker\ui\options.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\about.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\help.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\exit.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\biankuang.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\guangbiao.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\guangbiao_2.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\guangbiao_1.s3dtex', mode 0) -> 0
+audio: game WriteL len=800 (open done 1, real 1)
+fs: Open('E:\symbridge\Hellstriker\ui\comic.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\5jian.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\pal.s3dpal', mode 0) -> 0
+fs: Size -> 0, size 82688
+fs: Open('E:\symbridge\Hellstriker\scene.s3dsav', mode 0) -> 0
+audio: game WriteL len=800 (open done 1, real 1)
+fs: Open('E:\symbridge\Hellstriker\common\mainui.bin', mode 100) -> 0
+audio: game WriteL len=800 (open done 1, real 1)
+idle: CIdle::New(priority -100) -> fake 008bfd58
+ctl: AddToStackL(control 00711d50, priority 0, flags 0) -> 1 on the stack
+  returned 00000000
+input route: key=control stack (framework default), foreground=no AppUi override + 0 observer(s), stacked controls=1
+input route: AppUi vtable 018d30d8 word8=01886550 word9=01886a00
+config: 'E:\symbridge\Hellstriker\configs.cfg' scale_mode=3 scale_key=196 show_fps=0 max_fps=0 softkeys=0/0 logging=1
 config: in effect show_fps=0 max_fps=0 softkeys=0/0
+disp: start frames -> 0, container rect 0,0 - 320,240
+foreground: gain=1 told AppUi override=0, observers=0
+foreground: sending focus event 11 (fn=018825bc)
+gfx: fake vtable word 9 (offset 36) called, answered 0
+audio: game WriteL len=800 (open done 1, real 1)
+gfx: fake vtable word 15 (offset 60) called, answered 0
+audio: game WriteL len=800 (open done 1, real 1)
+idle: Start(fn=0188288c, ptr=00711d50)
+foreground: focus event 11 sent to the game's HandleWsEventL (fn=018825bc) -> old leave 0
+start-up done
+audio: game WriteL len=800 (open done 1, real 1)
+foreground: gain=1 told AppUi override=0, observers=0
+foreground: sending focus event 11 (fn=018825bc)
+idle: Start(fn=0188288c, ptr=00711d50)
+foreground: focus event 11 sent to the game's HandleWsEventL (fn=018825bc) -> old leave 0
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+audio: game WriteL len=800 (open done 1, real 1)
+fs: Open('E:\symbridge\Hellstriker\common\atksp.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_sp_fire.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\explosion_1.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\explosion_2.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\explosion_3.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\explosion_4.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\player.s3ddat', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_stand.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_run.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_a0.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_a1.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_a2.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_b0.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_b1.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_b2.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_c0.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_c1.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_c2.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_d0.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_d1.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_d2.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_sp0.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_attack_sp1.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_avo.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_hurt.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_die.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk_win.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_1.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_2.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_3.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_4.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_stand.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_run.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_a0.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_a1.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_a2.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_b0.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_b1.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_b2.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_c0.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_c1.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_c2.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_d0.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_d1.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_d2.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_sp0.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_atc_sp1.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_avo.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_hurt.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_die.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_win.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\tk.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_1.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_2.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_3.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\sword_4.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui.s3dpak', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\basefont.bin', mode 100) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\gameui.bin', mode 100) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\biankuang.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\biankuang_1.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\black.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\guangbiao_3.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\shuzi.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\end.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\itemtips.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\canyu.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\zhubiaoti.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\logo.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\banquan.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\key_1.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\key_2.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\key_3.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\comic_a.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\jian.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\dun.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\zklogo.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\fanhuiyouxi.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\guodu.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\fanhui.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\xuecao.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\xue.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\red.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\wushuangcao.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\wushuang.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\wushuangman.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\jindutiao.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\jinduse.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\ui\keykuang.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\guihuo_1.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\guihuo_2.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\leaf.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\leaf.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_a.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_a_stand.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_a_attack.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_a_hurt.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_a_die.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_a.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\generate_1.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\generate_2.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\generate_3.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\generate_4.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\blood.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\jianxue_1.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\jianxue_2.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_b.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_b_stand.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_b_run.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_b_attack.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_b_hurt.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_b_die.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_b.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_c.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_c_stand.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_c_run.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_c_attack.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_c_hurt.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_c_die.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_c.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_d.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_d_stand.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_d_attack.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_d_hurt.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_d_die.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_d.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_e.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_e_stand.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_e_run.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_e_attack.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_e_hurt.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_e_die.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\monster_e.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\wuchang.s3ddat', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\xingtian.s3ddat', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\guizu.s3ddat', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\hunshi.s3ddat', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\duliu.s3ddat', mode 0) -> 0
+fs: path remapped 'c:\system\apps\appinst\HS.bin' -> 'E:\symbridge\Hellstriker\HS.bin'
+fs: Open('c:\system\apps\appinst\HS.bin', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\audio\menu_1.war', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\scene.s3dsav', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\audio\menu_3.war', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\scene.s3dsav', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\audio\menu_6.war', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\common\gamelv2.bin', mode 100) -> 0
+fs: Open('E:\symbridge\Hellstriker\audio\bgm_1.war', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\audio\cry_3.war', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\audio\.war', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\.war', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\lv2\map.s3dbsp', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\cao.s3dmip', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\luoye.s3dmip', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\luoye.s3dmip', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\nutu_2.s3dmip', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\nutu_2.s3dmip', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\shiban_1.s3dmip', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\shiban_1.s3dmip', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\shiban.s3dmip', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\shiban.s3dmip', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\wajue.s3dmip', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\shiban_guodu.s3dmip', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\shiban_guodu.s3dmip', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\dimian_4.s3dmip', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\dimian_4.s3dmip', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\wa_1.s3dmip', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\wa_1.s3dmip', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\stone_1.s3dobj', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\stone_1.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\stone_1.s3dtex', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\stone_1.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\shitou_2.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\shitou.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\bei.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\dengta.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\guancai.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\guancai.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\yezi.s3dobj', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\yezi.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\bambooleaves.s3dtex', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\bambooleaves.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\cao_3.s3dobj', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\cao_3.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\cao_3.s3dtex', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\cao_3.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\zhuye.s3dobj', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\zhuye.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\zhugan.s3dobj', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\zhugan.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\bamboo.s3dtex', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\bamboo.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\jushi.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\daoju_shitou.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\jushi.s3dani', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\audio\smash_3.war', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\guancai_1.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\guang.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\jin.s3dobj', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\jin.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\jin.s3dtex', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\jin.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\mu.s3dobj', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\mu.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\mu.s3dtex', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\mu.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\shui.s3dobj', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\shui.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\shui.s3dtex', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\shui.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\huo.s3dobj', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\huo.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\huo.s3dtex', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\huo.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\tu.s3dobj', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\tu.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\tu.s3dtex', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\tu.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\zhuzi.s3dobj', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\zhuzi.s3dobj', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\zhuzi.s3dtex', mode 0) -> -1
+fs: Open('E:\symbridge\Hellstriker\common\zhuzi.s3dtex', mode 0) -> 0
+fs: Open('E:\symbridge\Hellstriker\lv2\zhuzi_1.s3dobj', mode 0) -> -1
+fs: Replace('E:\symbridge\Hellstriker\scene.s3dsav', mode 200) -> 0
+fs: Replace('E:\symbridge\Hellstriker\Script.s3dsav', mode 200) -> 0
+foreground: gain=0 told AppUi override=0, observers=0
+foreground: sending focus event 10 (fn=018825bc)
+foreground: focus event 10 sent to the game's HandleWsEventL (fn=018825bc) -> old leave 0
+audio: Stop
+audio: real MaoscPlayComplete(-3) -> old code gets -3
+audio: stream deleted by old code
+audio: facade 00aa6460 freed (real stream 1)
+foreground: gain=1 told AppUi override=0, observers=0
+foreground: sending focus event 11 (fn=018825bc)
+gfx: fake vtable word 9 (offset 36) called, answered 0
+gfx: fake vtable word 15 (offset 60) called, answered 0
+idle: Start(fn=0188288c, ptr=00711d50)
+foreground: focus event 11 sent to the game's HandleWsEventL (fn=018825bc) -> old leave 0
+audio: CMdaAudioOutputStream::NewL(observer 008c1214) -> facade 00aa6460, real stream 1
+audio: Open
+audio: Open: real stream 1, game props 0 (8000 Hz, 1 ch)
+audio: real MaoscOpenComplete(0), useReal=1 shutdown=0 queued=0 tick=12560667
+audio: REAL stream open: 8000 Hz, 1 ch, volume 5/10, 0 buffers flushed
+audio: real stream properties 8000 Hz, 1 ch -> 0
+sched: Stop
+sched: Start returned (Stop was called)
+audio: stream deleted by old code
+audio: real MaoscPlayComplete(-3) -> old code gets -3
+audio: facade 00aa6460 freed (real stream 1)
+sched: old scheduler 008e5480 destroyed (flags 3)
 thread: game thread finished: trap=0 old-leave=0 result=0 lasthit=-1
-thread: game thread 77a ended: type=0 (0=kill 1=terminate 2=panic) reason=0 category='Kill' (state already detached: it returned normally)
+exit: game called CEikAppUi::Exit(), unwinding the old frames
+thread: game thread dcb ended: type=0 (0=kill 1=terminate 2=panic) reason=0 category='Kill' (state already detached: it returned normally)
+exit: performing the real CEikAppUi::Exit() from host frames
+exit: CEikAppUi::Exit() left with -1003
+exit: destructor start
+foreground: gain=0 told AppUi override=0, observers=0
+foreground: game already exited, focus event not sent
+exit: foreground lost
 hits: 0 unresolved imports were reached
-gfx: total frames 332 in 19039 ms
-SUMMARY uid3=03510510 imports=219 direct=9 shim=114 trap=96 reached=0 frames=332 exit=normal secs=19
+gfx: total frames 358 in 41538 ms
+free RAM exit=154603520 delta=-7680000
+SUMMARY uid3=03510510 imports=264 direct=11 shim=137 trap=116 reached=0 frames=358 exit=normal secs=41
 thread: game thread(s) ended by themselves after 0 ms
 exit: game thread 1 (1 = ended by itself, 0 = will be killed)
+audio: shutdown, opens requested=2, real open completions=2, real buffers copied=807, fallbacks to fake=0
+exit: before container delete
+exit: container deleted
 exit: game threads shut down
+exit: code chunk closed
+SymBridge GUI exit
 CRASHWATCH: UI thread exit type=0 (0=kill 1=terminate 2=panic) category=Kill reason=0

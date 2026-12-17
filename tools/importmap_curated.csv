@@ -11,3 +11,4 @@ eikcore,147,virtual_slot,,"CEikAppUi::Reserved_2(): virtual function, no export 
 efsrv,15,direct,120,"RFsBase::Close(): the map says 'missing', importmap binds it to v3 efsrv #120 (hand decision carried over)"
 euser,1409,direct,1175,"TPtrC16::TPtrC16(const TDesC16&): the map says there is v3_alt (1171 ,1175), both v3 ords seems working so binded directly to 1175 (hand decision carried over)"
 euser,1370,direct,838,"TRect(const TSize&): the map says exact but there is v3_alt (838 ,843), binded directly to 838 (hand decision carried over)"
+euser,1408,direct,1170,"TPtrC16::TPtrC16(const unsigned short*, int): the map says exact but there is v3_variant (1174), binded directly to 1170 (hand decision carried over)"

@@ -13,10 +13,10 @@
       "notes": "",
       "baseline": "baseline.log",
       "expect": {
-        "imports": 219,
-        "direct": 9,
-        "shim": 114,
-        "trap": 96,
+        "imports": 264,
+        "direct": 11,
+        "shim": 137,
+        "trap": 116,
         "reached": 0
       }
     },
