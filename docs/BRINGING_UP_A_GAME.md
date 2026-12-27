@@ -82,8 +82,8 @@ other as `map.alt.csv` in the same folder and run `python tools\mkmanifest.py ga
 
 ### Reading a crash
 The game dies with a panic and the log says nothing (for example `KERN-EXEC 3`), or the phone freezes. Set `logging=2` in the
-game's `configs.cfg` and run again. At level 2 the log is flushed after every line, so it survives a freeze, and after the
-`CRASHWATCH:` line it lists the last 64 calls the old code made into the host:
+game's `configs.cfg` and run again. At level 2 the log is flushed after every line, so it survives a freeze, there is a PC sampler and after the
+`CRASHWATCH:` line it lists the last 128 calls the old code made into the host:
 `CRUMB n: tick .. tag .. thread .. a=.. b=.. lr=..`.
 1. Read the crumbs from the **bottom**: the last one is the last thing the game did before it died.
 2. `lr` is a return address in the old code. Subtract the chunk address in the log line `game: chunk 01800000 ...` to get the
@@ -94,7 +94,37 @@ game's `configs.cfg` and run again. At level 2 the log is flushed after every li
    object** (cookbook, mistake 24); `a` and `b` are the destination and the length.
 5. Level 1 (default) records only the cheap crumbs (no tick, no thread id) and level 0 none. A crash after a clean exit shows
    `type=0 ... reason=0`; that is not a crash.
-   
+
+### Reading a hardware fault (`KERN-EXEC 3`) at `logging=2`
+
+On the tested phone (E5) the UI thread's exception handler (`UiExcHandler`) is installed (`User::SetExceptionHandler`
+returns 0) but **never runs** for hardware faults: the thread parks in the system routine `_xxxx_call_user_handle_exception`
+and dies with `KERN-EXEC 3`, so the usual "exception" log line never appears. At `logging=2` the `PcSample` thread works
+around this: every millisecond it suspends the UI thread, reads its registers, and keeps the last pc/lr/sp values and a
+copy of 512 bytes at its stack pointer. The crash log then contains:
+
+- `PCSAMPLE: err=.. samples=..` and the last 40 `PC n: pc= lr= sp=` lines. A pc that stays the same for many samples is a
+  thread that is waiting (or parked in the fault routine).
+- `STK +off: ...` the stack copy. At a hardware fault the kernel's exception record sits at the top of it.
+- `EXC:` lines that decode that record. Layout, as 32-bit words counted from the stack pointer (checked on the E5 only):
+  word 3 = fault address, word 4 = fault status, word 5 = user CPSR, words 6..21 = r0..r15 (the pc is word 21).
+  The `EXC` lines mean something **only** for a hardware fault: the CPSR must have `0x10` in its low five bits and the pc
+  sample must be the fault routine. If the last pc is a ROM address (`0x80......`) and the CPSR is not `..10`, the thread
+  died while waiting, and the `EXC` numbers are garbage (seen on the E71).
+
+Finding the code:
+
+1. A pc inside the game: pc minus the `game: chunk` address in the log is the offset in the code section of the `.app`.
+2. A pc inside SymBridge: take the pc of the fault routine from the `PC` lines (its map address is `_xxxx_call_user_handle_exception`,
+   usually `0x8008`); `load base = runtime pc - map address`. For the faulting pc, `map address = runtime pc - load base`.
+   Find the object in the `.text` list of the **same build's** `.map`, subtract the object's start, and read that offset in
+   `arm-none-symbianelf-objdump -d -C <object>.o`.
+3. If the fault address is "a register minus a small constant", that register was garbage: look it up in the `EXC` line.
+
+Worked example (HellStriker, mistake 28 in the cookbook): `fault=ffffffa1`, `r11=ffffffed`, `pc` in `CallOldTrapped` at
+`ldr r3,[fp,#-76]`: `0xffffffed - 76 = 0xffffffa1`, so old code had clobbered `r11`.
+
+
 ## Games with their own menu
 Some games (RedHood, OwnGoal) have an Eikon menu in their `.rsc`: the left softkey opens "Options", the right one is Exit/Cancel. The
 old framework built that menu; the host does not. What the host can do today is send **one command per softkey**: look in

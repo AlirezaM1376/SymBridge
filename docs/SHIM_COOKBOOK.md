@@ -780,7 +780,7 @@ Numbered so that other chapters can point at them. Each one says what you will s
    (GCC 2.95) frames guarantee only 4. A shim that only moves integers does not care. Code that uses 64-bit loads/stores or
    `double`s on the stack can. The project handles it in three ways:
    - the **trap stub** realigns (`iatfill.cpp:MakeStub`: `mov r4,sp; bic sp,sp,#7`, then restores);
-   - the `TOldRt` **call helpers** keep `sp` even towards the old code they call;
+   - the `TOldRt` **call helpers** keep `sp` even towards the old code they call (and save `r4-r12`, mistake 28);
    - **direct binds exclude** everything with 64-bit or floating-point arguments (rule R1), and shims read 64-bit data as two
      32-bit words (`Ld64`/`St64`, pattern 6).
 
@@ -818,7 +818,7 @@ Numbered so that other chapters can point at them. Each one says what you will s
     (Qwak reads the first word of its game object, allocated with `User::AllocL`, as a key index and never sets it). Belle
     reuses freed cells, so the same game dies there with `KERN-EXEC 3` while it runs on S60 3rd. Every allocation shim for
     old code (`CBase::newL`, `CBase::operator new`, `User::AllocL`, `__builtin_new`, `__builtin_vec_new`) returns **zeroed**
-    memory (`User::AllocZ`). A new allocation shim must do the same. Not covered: the new tail of a `ReAlloc`, stack
+    memory (`User::AllocZ`) when `gCaps.iSymbian3Plus` is set (LAYOUT_FACTS section 4). A new allocation shim must do the same. Not covered: the new tail of a `ReAlloc`, stack
     locals, and imports bound DIRECT to a v3 allocator (`User::Alloc`, `malloc`).
     Symptom: a game that works on one phone and dies on another early, inside a function that indexes or follows a pointer
     taken from a fresh object.
@@ -833,14 +833,21 @@ Numbered so that other chapters can point at them. Each one says what you will s
     `FsShim_RemapOldPath` adds `C:` to a name that has none before it does. Every shim that opens a game file (also the
     graphics loader in `gfxfake.cpp`) must go through it. A log line `fs: fopen 'c:\...' -> 'E:\symbridge\...'` shows the result.
  
-27. Old code may return with callee-saved registers changed. Symptom: crash in host code right after the game's function returns, with a fault address like garbage − small offset.
-    Rule: every host→old call helper saves r4–r12. Reference: SDancer/HellStriker.
- 
-28. **Writing a decoder the phone already has.** The `.mbm` loader of RedHood/Crystal-type games does not parse the file:
+27. **Writing a decoder the phone already has.** The `.mbm` loader of RedHood/Crystal-type games does not parse the file:
     `gfxfake.cpp:LoadIntoFake` calls the real v3 `CFbsBitmap::Load` and copies the rows with `GetScanLine` (4K colour) into the
     fake bitmap. It needs an `RFbsSession` in **every game thread** that loads (`EnsureFbsSession`). Prefer the system
     function wherever the old and the new data format are the same; write your own only if the system one cannot do it.
 
+28. **Old code returns with callee-saved registers changed.** Old (GCC 2.95 / ADS) code does not always preserve r7-r11, and
+    the host's own code is built with frame pointers (`fp` = r11) and keeps its state in r4-r8. After a call into old code
+    the host can therefore find, for example, `r11 = -19` and fault on its next use of it. HellStriker's idle callback
+    returned with `r11 = 0xffffffed`; the host then executed `ldr r3,[fp,#-76]` in `CallOldTrapped` and died with
+    `KERN-EXEC 3` and fault address `0xFFFFFFA1` (= `fp - 76`). Every helper that calls old code (`KCall1Code`,
+    `KCallACode`) therefore pushes and pops `r4-r12` (`push {r4-r12,lr}` / `pop {r4-r12,pc}`, 40 bytes, still 8-aligned).
+    Do not shrink that list, and give any new hand-assembled helper that enters old code the same prologue.
+    Symptom: a crash in **host** code right after an old function returns, with a fault address equal to a garbage value
+    plus a small constant (see "Reading a crash" in BRINGING_UP_A_GAME).
+	
 ## 5. From a trap in the log to a shim
 
 1. **Find the trap.** In the device log, the `hits #n <dll> <ord> = <count>` lines at the end list the imports the game called

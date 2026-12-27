@@ -12,6 +12,7 @@ real v3 function, **trap** = the game gets a stub that only matters if the game 
 | Atomanic | plays | 245 | 19 | 126 | 100 | 59% | 0 | 4407 | 122 s, exit normal |
 | Aqua Block | plays | 235 | 38 | 102 | 95 | 60% | 0 | 12348 | 389 s, exit normal |
 | Aqua Block Plus | plays | 235 | 38 | 102 | 95 | 60% | 0 | 26311 | 826 s, exit normal |
+| Calypso | plays | 252 | 26 | 130 | 96 | 62% | 0 | 673 | 23 s, exit normal |
 | Candy | plays | 219 | 9 | 114 | 96 | 56% | 0 | 1797 | 118 s, exit normal |
 | Cannon Fodder | plays | 231 | 18 | 115 | 98 | 58% | 0 | 1127 | 34 s, exit normal |
 | Cannons | plays | 235 | 38 | 102 | 95 | 60% | 0 | 1750 | 58 s, exit normal |
@@ -27,7 +28,7 @@ real v3 function, **trap** = the game gets a stub that only matters if the game 
 | Rising Diamonds | plays | 236 | 38 | 103 | 95 | 60% | 0 | 18963 | 596 s, exit normal |
 | Rodland | plays | 245 | 25 | 117 | 103 | 58% | 0 | 1815 | 59 s, exit normal |
 | Sapphire Spires | plays | 236 | 38 | 103 | 95 | 60% | 0 | 2376 | 77 s, exit normal |
-| Hell Striker | menu | 219 | 9 | 114 | 96 | 56% | 0 | 332 | 19 s, exit normal |
+| Hell Striker | Plays | 264 | 11 | 137 | 116 | 56% | 0 | 358 | 41 s, exit normal |
 | Snails | plays | 195 | 33 | 67 | 95 | 51% | 0 | 10597 | 344 s, exit normal |
 | Snake | plays | 235 | 38 | 102 | 95 | 60% | 0 | 4340 | 139 s, exit normal |
 | Stone Stacker | plays | 236 | 38 | 103 | 95 | 60% | 0 | 3924 | 127 s, exit normal |
@@ -39,113 +40,133 @@ real v3 function, **trap** = the game gets a stub that only matters if the game 
 
 ## 2. Import matrix
 
-394 distinct imports are used by at least one game: 111 trap, 214 shim, 69 direct. Traps used by the most games first.
+474 distinct imports are used by at least one game: 131 trap, 264 shim, 79 direct. Traps used by the most games first.
 
 | state | games | dll | ordinal | name | used by |
 |---|---:|---|---:|---|---|
-| trap | 26 | apparc | 6 | CApaDocument::Capability() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | apparc | 27 | CApaDocument::GlassPictureL() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | apparc | 71 | CApaDocument::ValidatePasswordL() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | avkon | 750 | CAknAppUi::HandleError(int, const SExtendedError&, TDes16&, TDes16&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | avkon | 802 | CAknAppUi::HandleStatusPaneSizeChange() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | avkon | 803 | CAknAppUi::HandleSystemEventL(const TWsEvent&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | avkon | 805 | CAknAppUi::HandleViewDeactivation(const TVwsViewId&, const TVwsViewId&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | avkon | 1254 | CAknAppUi::PrepareToExit() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | avkon | 1267 | CAknAppUi::ProcessCommandL(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | avkon | 1348 | CAknAppUi::Reserved_MtsmObject() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | avkon | 1352 | CAknAppUi::Reserved_MtsmPosition() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 28 | CCoeControl::ComponentControl(int) const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 29 | CCoeControl::ConstructFromResourceL(TResourceReader&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 33 | CCoeControl::CountComponentControls() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 66 | CCoeControl::FocusChanged(TDrawNow) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 72 | CCoeControl::GetColorUseListL(CArrayFix<TCoeColorUse>&) const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 74 | CCoeControl::GetHelpContext(TCoeHelpContext&) const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 84 | CCoeControl::HandlePointerBufferReadyL() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 85 | CCoeControl::HandlePointerEventL(const TPointerEvent&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 90 | CCoeAppUi::HandleSwitchOnEventL(CCoeControl*) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 95 | CCoeControl::HasBorder() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 96 | CCoeAppUi::HelpContextL() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 100 | CCoeControl::InputCapabilities() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 101 | CCoeAppUi::InputCapabilities() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 138 | CCoeControl::MakeVisible(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 139 | CCoeControl::MinimumSize() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 147 | CCoeControl::PositionChanged() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 153 | CCoeControl::PrepareForFocusLossL() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 173 | CCoeControl::WriteInternalStateL(RWriteStream&) const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 177 | CCoeControl::Reserved_2() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 185 | CCoeControl::SetAdjacent(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 187 | CCoeAppUi::SetAndDrawFocus(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 200 | CCoeControl::SetDimmed(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 208 | CCoeControl::SetNeighbor(CCoeControl*) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 221 | CCoeControl::SizeChanged() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 255 | MCoeMessageObserver::MCoeMessageObserver_Reserved_1() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 256 | MCoeMessageObserver::MCoeMessageObserver_Reserved_2() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 276 | CCoeControl::PrepareForFocusGainL() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 292 | MCoeViewDeactivationObserver::MCoeViewDeactivationObserver_Reserved_1() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 293 | MCoeViewDeactivationObserver::MCoeViewDeactivationObserver_Reserved_2() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 312 | CCoeControl::MopNext() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | cone | 314 | CCoeControl::MopSupplyObject(TTypeUid) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 20 | CEikApplication::BitmapStoreName() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 30 | CEikApplication::Capability(TDes8&) const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 31 | MEikMenuObserver::CheckHotKeyNotDimmedL(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 40 | CEikAppUi::ConstructL() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 48 | MEikCommandObserver::CreateCustomCommandControlL(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 49 | CEikApplication::CreateDocumentL(CApaProcess*) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 51 | CEikAppUi::CreateFileL(const TDesC16&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 52 | CEikDocument::CreateFileStoreLC(RFs&, const TDesC16&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 64 | MEikMenuObserver::DynInitMenuBarL(int, CEikMenuBar*) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 65 | MEikMenuObserver::DynInitMenuPaneL(int, CEikMenuPane*) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 66 | CEikDocument::EditL(MApaEmbeddedDocObserver*, int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 68 | CEikDocument::ExternalizeL(RWriteStream&) const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 71 | CEikApplication::GetDefaultDocumentFileName(TBuf<256>&) const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 74 | CEikAppUi::HandleApplicationSpecificEventL(int, const TWsEvent&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 75 | MEikMenuObserver::HandleAttemptDimmedSelectionL(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 76 | CEikAppUi::HandleCommandL(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 80 | CEikAppUi::HandleMessageL(unsigned long, TUid, const TDesC8&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 81 | CEikAppUi::HandleModelChangeL() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 82 | CEikAppUi::HandleResourceChangeL(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 84 | CEikAppUi::HandleSideBarMenuL(int, const TPoint&, int, const CEikHotKeyTable*) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 86 | CEikDocument::HasChanged() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 100 | CEikDocument::IsEmpty() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 116 | CEikDocument::NewDocumentL() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 121 | MEikMenuObserver::OfferKeyToAppL(const TKeyEvent&, TEventCode) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 122 | CEikApplication::OpenAppInfoFileLC() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 124 | CEikAppUi::OpenFileL(const TDesC16&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 130 | CEikDocument::PrintL(const CStreamStore&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 133 | CEikAppUi::ProcessCommandParametersL(TApaCommand, TBuf<256>&, const TDesC8&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 134 | CEikAppUi::ProcessMessageL(TUid, const TDesC8&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 142 | CEikDocument::Reserved_1() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 143 | CEikApplication::Reserved_1() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 144 | CEikAppUi::Reserved_1() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 146 | CEikDocument::Reserved_2() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 147 | CEikAppUi::Reserved_2() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 149 | CEikAppUi::Reserved_3() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 150 | CEikAppUi::Reserved_4() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 151 | CEikApplication::ResourceFileName() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 155 | CEikDocument::RestoreL(const CStreamStore&, const CStreamDictionary&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 157 | MEikMenuObserver::RestoreMenuL(CCoeControl*, int, MEikMenuObserver::TMenuType) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 161 | CEikDocument::SaveL() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 179 | CEikAppUi::SetEmphasis(CCoeControl*, int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 198 | CEikAppUi::StopDisplayingMenuBar() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 200 | CEikDocument::StoreL(CStreamStore&, CStreamDictionary&) const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 204 | CEikDocument::UpdateTaskNameL(CApaWindowGroupName*) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 206 | CEikAppUi::ValidFileType(TUid) const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 226 | MEikMenuObserver::Reserved_1_MenuObserver() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 253 | CEikDocument::SaveL(MSaveObserver::TSaveType) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 264 | CEikAppUi::MopSupplyObject(TTypeUid) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 26 | eikcore | 290 | CEikAppUi::MopNext() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 25 | cone | 87 | CCoeControl::HandleResourceChange(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 24 | avkon | 1206 | CAknApplication::OpenIniFileLC(RFs&) const | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
-| trap | 24 | avkon | 1234 | CAknApplication::PreDocConstructL() | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | apparc | 6 | CApaDocument::Capability() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | apparc | 27 | CApaDocument::GlassPictureL() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | apparc | 71 | CApaDocument::ValidatePasswordL() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | avkon | 750 | CAknAppUi::HandleError(int, const SExtendedError&, TDes16&, TDes16&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | avkon | 802 | CAknAppUi::HandleStatusPaneSizeChange() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | avkon | 803 | CAknAppUi::HandleSystemEventL(const TWsEvent&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | avkon | 805 | CAknAppUi::HandleViewDeactivation(const TVwsViewId&, const TVwsViewId&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | avkon | 1254 | CAknAppUi::PrepareToExit() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | avkon | 1267 | CAknAppUi::ProcessCommandL(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | avkon | 1348 | CAknAppUi::Reserved_MtsmObject() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | avkon | 1352 | CAknAppUi::Reserved_MtsmPosition() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 28 | CCoeControl::ComponentControl(int) const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 29 | CCoeControl::ConstructFromResourceL(TResourceReader&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 33 | CCoeControl::CountComponentControls() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 66 | CCoeControl::FocusChanged(TDrawNow) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 72 | CCoeControl::GetColorUseListL(CArrayFix<TCoeColorUse>&) const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 74 | CCoeControl::GetHelpContext(TCoeHelpContext&) const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 84 | CCoeControl::HandlePointerBufferReadyL() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 85 | CCoeControl::HandlePointerEventL(const TPointerEvent&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 90 | CCoeAppUi::HandleSwitchOnEventL(CCoeControl*) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 95 | CCoeControl::HasBorder() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 96 | CCoeAppUi::HelpContextL() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 100 | CCoeControl::InputCapabilities() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 101 | CCoeAppUi::InputCapabilities() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 138 | CCoeControl::MakeVisible(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 139 | CCoeControl::MinimumSize() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 147 | CCoeControl::PositionChanged() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 153 | CCoeControl::PrepareForFocusLossL() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 173 | CCoeControl::WriteInternalStateL(RWriteStream&) const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 177 | CCoeControl::Reserved_2() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 185 | CCoeControl::SetAdjacent(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 187 | CCoeAppUi::SetAndDrawFocus(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 200 | CCoeControl::SetDimmed(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 208 | CCoeControl::SetNeighbor(CCoeControl*) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 221 | CCoeControl::SizeChanged() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 255 | MCoeMessageObserver::MCoeMessageObserver_Reserved_1() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 256 | MCoeMessageObserver::MCoeMessageObserver_Reserved_2() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 276 | CCoeControl::PrepareForFocusGainL() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 292 | MCoeViewDeactivationObserver::MCoeViewDeactivationObserver_Reserved_1() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 293 | MCoeViewDeactivationObserver::MCoeViewDeactivationObserver_Reserved_2() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 312 | CCoeControl::MopNext() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | cone | 314 | CCoeControl::MopSupplyObject(TTypeUid) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 20 | CEikApplication::BitmapStoreName() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 30 | CEikApplication::Capability(TDes8&) const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 31 | MEikMenuObserver::CheckHotKeyNotDimmedL(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 40 | CEikAppUi::ConstructL() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 48 | MEikCommandObserver::CreateCustomCommandControlL(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 49 | CEikApplication::CreateDocumentL(CApaProcess*) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 51 | CEikAppUi::CreateFileL(const TDesC16&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 52 | CEikDocument::CreateFileStoreLC(RFs&, const TDesC16&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 64 | MEikMenuObserver::DynInitMenuBarL(int, CEikMenuBar*) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 65 | MEikMenuObserver::DynInitMenuPaneL(int, CEikMenuPane*) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 66 | CEikDocument::EditL(MApaEmbeddedDocObserver*, int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 68 | CEikDocument::ExternalizeL(RWriteStream&) const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 71 | CEikApplication::GetDefaultDocumentFileName(TBuf<256>&) const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 74 | CEikAppUi::HandleApplicationSpecificEventL(int, const TWsEvent&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 75 | MEikMenuObserver::HandleAttemptDimmedSelectionL(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 76 | CEikAppUi::HandleCommandL(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 80 | CEikAppUi::HandleMessageL(unsigned long, TUid, const TDesC8&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 81 | CEikAppUi::HandleModelChangeL() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 82 | CEikAppUi::HandleResourceChangeL(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 84 | CEikAppUi::HandleSideBarMenuL(int, const TPoint&, int, const CEikHotKeyTable*) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 86 | CEikDocument::HasChanged() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 100 | CEikDocument::IsEmpty() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 116 | CEikDocument::NewDocumentL() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 121 | MEikMenuObserver::OfferKeyToAppL(const TKeyEvent&, TEventCode) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 122 | CEikApplication::OpenAppInfoFileLC() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 124 | CEikAppUi::OpenFileL(const TDesC16&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 130 | CEikDocument::PrintL(const CStreamStore&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 133 | CEikAppUi::ProcessCommandParametersL(TApaCommand, TBuf<256>&, const TDesC8&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 134 | CEikAppUi::ProcessMessageL(TUid, const TDesC8&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 142 | CEikDocument::Reserved_1() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 143 | CEikApplication::Reserved_1() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 144 | CEikAppUi::Reserved_1() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 146 | CEikDocument::Reserved_2() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 147 | CEikAppUi::Reserved_2() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 149 | CEikAppUi::Reserved_3() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 150 | CEikAppUi::Reserved_4() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 151 | CEikApplication::ResourceFileName() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 155 | CEikDocument::RestoreL(const CStreamStore&, const CStreamDictionary&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 157 | MEikMenuObserver::RestoreMenuL(CCoeControl*, int, MEikMenuObserver::TMenuType) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 161 | CEikDocument::SaveL() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 179 | CEikAppUi::SetEmphasis(CCoeControl*, int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 198 | CEikAppUi::StopDisplayingMenuBar() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 200 | CEikDocument::StoreL(CStreamStore&, CStreamDictionary&) const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 204 | CEikDocument::UpdateTaskNameL(CApaWindowGroupName*) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 206 | CEikAppUi::ValidFileType(TUid) const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 226 | MEikMenuObserver::Reserved_1_MenuObserver() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 253 | CEikDocument::SaveL(MSaveObserver::TSaveType) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 264 | CEikAppUi::MopSupplyObject(TTypeUid) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 27 | eikcore | 290 | CEikAppUi::MopNext() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 26 | cone | 87 | CCoeControl::HandleResourceChange(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 25 | avkon | 1206 | CAknApplication::OpenIniFileLC(RFs&) const | anotherworld, atomanic, blocks, blocks2, calypso, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
+| trap | 25 | avkon | 1234 | CAknApplication::PreDocConstructL() | anotherworld, atomanic, blocks, blocks2, calypso, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | trap | 17 | eikcore | 123 | CEikDocument::OpenFileL(int, const TDesC16&, RFs&) | blocks, blocks2, candy, cannons, crystal, fireball, jewel, owngoal, redhood, rising, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
 | trap | 11 | cone | 54 | CCoeControl::Draw(const TRect&) const | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
-| trap | 9 | avkon | 1205 | CAknDocument::OpenFileL(int, const TDesC16&, RFs&) | anotherworld, atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
+| trap | 10 | avkon | 1205 | CAknDocument::OpenFileL(int, const TDesC16&, RFs&) | anotherworld, atomanic, calypso, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | trap | 8 | cone | 131 | MCoeForegroundObserver::MCoeForegroundObserver_Reserved_1() | atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | trap | 8 | cone | 132 | MCoeForegroundObserver::MCoeForegroundObserver_Reserved_2() | atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
-| trap | 3 | cone | 143 | CCoeControl::OfferKeyEventL(const TKeyEvent&, TEventCode) | anotherworld, owngoal, redhood |
+| trap | 4 | cone | 143 | CCoeControl::OfferKeyEventL(const TKeyEvent&, TEventCode) | anotherworld, calypso, owngoal, redhood |
 | trap | 2 | eikcore | 125 | CEikApplication::OpenIniFileLC(RFs&) const | candy, sdancer |
 | trap | 2 | eikcore | 127 | CEikApplication::PreDocConstructL() | candy, sdancer |
 | trap | 2 | euser | 733 | CBufFlat::NewL(int) | owngoal, redhood |
+| trap | 1 | commdb | 18 | CCommsDbTableView::GotoFirstRecord() | sdancer |
+| trap | 1 | commdb | 19 | CCommsDbTableView::GotoNextRecord() | sdancer |
+| trap | 1 | commdb | 27 | CCommsDatabase::NewL(TCommDbDatabaseType) | sdancer |
+| trap | 1 | commdb | 31 | CCommsDatabaseBase::OpenTableLC(const TDesC16&) | sdancer |
+| trap | 1 | commdb | 45 | CCommsDbTableView::ReadTextL(const TDesC16&, TDes16&) | sdancer |
+| trap | 1 | commdb | 50 | CCommsDbTableView::ReadUintL(const TDesC16&, unsigned long&) | sdancer |
+| trap | 1 | etel | 26 | RLine::Close() | sdancer |
+| trap | 1 | etel | 27 | RPhone::Close() | sdancer |
+| trap | 1 | etel | 29 | RTelServer::Connect(int) | sdancer |
+| trap | 1 | etel | 55 | RPhone::EnumerateLines(int&) const | sdancer |
+| trap | 1 | etel | 56 | RTelServer::EnumeratePhones(int&) const | sdancer |
+| trap | 1 | etel | 72 | RPhone::GetLineInfo(int, RPhone::TLineInfo&) const | sdancer |
+| trap | 1 | etel | 74 | RTelServer::GetPhoneInfo(int, RTelServer::TPhoneInfo&) const | sdancer |
+| trap | 1 | etel | 98 | RPhone::Initialise() | sdancer |
+| trap | 1 | etel | 102 | RTelServer::LoadPhoneModule(const TDesC16&) const | sdancer |
+| trap | 1 | etel | 120 | RLine::NotifyIncomingCallCancel() const | sdancer |
+| trap | 1 | etel | 121 | RLine::NotifyIncomingCall(TRequestStatus&, TBuf<128>&) | sdancer |
+| trap | 1 | etel | 152 | RLine::Open(RPhone&, const TDesC16&) | sdancer |
+| trap | 1 | etel | 153 | RPhone::Open(RTelServer&, const TDesC16&) | sdancer |
+| trap | 1 | etel | 191 | RTelServer::UnloadPhoneModule(const TDesC16&) const | sdancer |
 | trap | 1 | euser | 349 | CIdle::DoCancel() | atomanic |
 | trap | 1 | euser | 792 | CActiveScheduler::OnStarting() | rodland |
 | trap | 1 | euser | 793 | CActiveScheduler::OnStopping() | rodland |
@@ -154,64 +175,68 @@ real v3 function, **trap** = the game gets a stub that only matters if the game 
 | trap | 1 | euser | 965 | CIdle::RunL() | atomanic |
 | trap | 1 | euser | 1208 | CActiveScheduler::WaitForAnyRequest() | rodland |
 | trap | 1 | sysagt | 2 | RSystemAgent::GetState(TUid) | rodland |
-| shim | 26 | apparc | 3 | CApaApplication::AppFullName() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | avkon | 63 | CAknAppUi::BaseConstructL(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | avkon | 757 | CAknAppUi::HandleForegroundEventL(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | avkon | 808 | CAknAppUi::HandleWsEventL(const TWsEvent&, CCoeControl*) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | avkon | 2048 | CAknAppUi::~CAknAppUi() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | cone | 3 | CCoeControl::ActivateL() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | apparc | 3 | CApaApplication::AppFullName() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | avkon | 63 | CAknAppUi::BaseConstructL(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | avkon | 757 | CAknAppUi::HandleForegroundEventL(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | avkon | 808 | CAknAppUi::HandleWsEventL(const TWsEvent&, CCoeControl*) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | avkon | 2048 | CAknAppUi::~CAknAppUi() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | cone | 3 | CCoeControl::ActivateL() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | cone | 40 | CCoeControl::CreateWindowL() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | cone | 82 | CCoeAppUi::HandleKeyEventL(const TKeyEvent&, TEventCode) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | cone | 197 | CCoeControl::SetContainerWindowL(const CCoeControl&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | cone | 232 | CCoeControl::~CCoeControl() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | cone | 236 | CCoeControl::CCoeControl() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | eikcore | 213 | CEikDocument::~CEikDocument() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | eikcore | 214 | CEikApplication::~CEikApplication() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | eikcore | 222 | CEikApplication::CEikApplication() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | eikcore | 224 | CEikAppUi::CEikAppUi() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | euser | 3 | CBase::newL(unsigned int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | euser | 152 | CActive::Cancel() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | euser | 1407 | TPtrC16::TPtrC16(const unsigned short*) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 27 | euser | 1611 | __pure_virtual | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
 | shim | 26 | cone | 12 | CCoeAppUi::AddToStackL(CCoeControl*, int, int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | cone | 40 | CCoeControl::CreateWindowL() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | cone | 82 | CCoeAppUi::HandleKeyEventL(const TKeyEvent&, TEventCode) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
 | shim | 26 | cone | 167 | CCoeAppUi::RemoveFromStack(CCoeControl*) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | cone | 197 | CCoeControl::SetContainerWindowL(const CCoeControl&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | cone | 232 | CCoeControl::~CCoeControl() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | cone | 236 | CCoeControl::CCoeControl() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | eikcore | 213 | CEikDocument::~CEikDocument() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | eikcore | 214 | CEikApplication::~CEikApplication() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | eikcore | 222 | CEikApplication::CEikApplication() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | eikcore | 224 | CEikAppUi::CEikAppUi() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | euser | 3 | CBase::newL(unsigned int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | euser | 152 | CActive::Cancel() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | euser | 1407 | TPtrC16::TPtrC16(const unsigned short*) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 26 | euser | 1611 | __pure_virtual | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 25 | cone | 223 | CCoeEnv::Static() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 25 | euser | 172 | RHandleBase::Close() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 25 | euser | 1262 | CBase::~CBase() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 25 | euser | 1359 | CBase::CBase() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 25 | euser | 1528 | __floatsidf | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 25 | euser | 1582 | CBase::operator new(unsigned int) | anotherworld, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 25 | fbscli | 17 | CFbsBitmap::DataAddress() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 26 | cone | 223 | CCoeEnv::Static() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 26 | euser | 172 | RHandleBase::Close() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 26 | euser | 858 | CleanupStack::PushL(CBase*) | anotherworld, atomanic, blocks, blocks2, calypso, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 26 | euser | 1262 | CBase::~CBase() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 26 | euser | 1359 | CBase::CBase() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 26 | euser | 1528 | __floatsidf | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 26 | euser | 1582 | CBase::operator new(unsigned int) | anotherworld, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 26 | fbscli | 17 | CFbsBitmap::DataAddress() const | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 25 | euser | 531 | TTime::HomeTime() | anotherworld, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 25 | euser | 828 | CleanupStack::Pop() | anotherworld, atomanic, blocks, blocks2, calypso, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 25 | euser | 1504 | __builtin_delete | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 25 | euser | 1514 | __divsi3 | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 25 | euser | 1570 | __muldf3 | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 25 | euser | 1616 | __udivsi3 | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
 | shim | 24 | bitgdi | 23 | CFbsDevice::CreateContext(CFbsBitGc*&) | anotherworld, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | shim | 24 | bitgdi | 86 | CFbsBitmapDevice::NewL(CFbsBitmap*) | anotherworld, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | shim | 24 | cone | 226 | CCoeControl::SystemGc() const | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | shim | 24 | eikcore | 67 | CEikAppUi::Exit() | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 24 | euser | 531 | TTime::HomeTime() | anotherworld, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 24 | euser | 828 | CleanupStack::Pop() | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 24 | euser | 858 | CleanupStack::PushL(CBase*) | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, owngoal, qwak, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 24 | euser | 1504 | __builtin_delete | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 24 | euser | 1514 | __divsi3 | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 24 | euser | 1570 | __muldf3 | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 24 | euser | 1616 | __udivsi3 | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | euser | 21 | User::After(TTimeIntervalMicroSeconds32) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | euser | 21 | User::After(TTimeIntervalMicroSeconds32) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | euser | 411 | Mem::FillZ(void*, int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | euser | 1107 | CActiveScheduler::Start() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | euser | 1113 | CActiveScheduler::Stop() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | euser | 1148 | TTrap::Trap(int&) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | euser | 1164 | TTrap::UnTrap() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | euser | 1283 | TBufBase16::TBufBase16(int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | euser | 1367 | TPtr8::TPtr8(unsigned char*, int, int) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | euser | 1505 | __builtin_new | anotherworld, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | euser | 1507 | __builtin_vec_new | anotherworld, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | fbscli | 16 | CFbsBitmap::Create(const TSize&, TDisplayMode) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | fbscli | 135 | CFbsBitmap::CFbsBitmap() | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 24 | mediaclientaudiostream | 1 | CMdaAudioOutputStream::NewL(MMdaAudioOutputStreamCallback&, CMdaServer*) | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
 | shim | 23 | euser | 289 | RThread::Create(const TDesC16&, int (*)(void*), int, RHeap*, void*, TOwnerType) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | euser | 411 | Mem::FillZ(void*, int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
 | shim | 23 | euser | 569 | CActiveScheduler::Install(CActiveScheduler*) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
 | shim | 23 | euser | 746 | CTrapCleanup::New() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
 | shim | 23 | euser | 954 | RThread::Resume() const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
 | shim | 23 | euser | 1016 | RThread::SetPriority(TThreadPriority) const | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | euser | 1107 | CActiveScheduler::Start() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | euser | 1113 | CActiveScheduler::Stop() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | euser | 1148 | TTrap::Trap(int&) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | euser | 1164 | TTrap::UnTrap() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | euser | 1283 | TBufBase16::TBufBase16(int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
 | shim | 23 | euser | 1343 | CActiveScheduler::CActiveScheduler() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | euser | 1367 | TPtr8::TPtr8(unsigned char*, int, int) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | euser | 1505 | __builtin_new | anotherworld, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | euser | 1507 | __builtin_vec_new | anotherworld, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | fbscli | 16 | CFbsBitmap::Create(const TSize&, TDisplayMode) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | fbscli | 135 | CFbsBitmap::CFbsBitmap() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
-| shim | 23 | mediaclientaudiostream | 1 | CMdaAudioOutputStream::NewL(MMdaAudioOutputStreamCallback&, CMdaServer*) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 23 | euser | 1506 | __builtin_vec_delete | anotherworld, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
+| shim | 22 | avkon | 874 | CAknAppUi::KeySounds() | anotherworld, atomanic, blocks, blocks2, calypso, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
+| shim | 22 | avkon | 1272 | CAknKeySoundSystem::PushContextL(int) | anotherworld, atomanic, blocks, blocks2, calypso, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
+| shim | 22 | eikcore | 17 | CEikAppUi::Application() const | anotherworld, atomanic, blocks, blocks2, calypso, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
 | shim | 22 | estlib | 58 | fopen | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | shim | 22 | euser | 280 | RSemaphore::CreateLocal(int, TOwnerType) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
 | shim | 22 | euser | 283 | RMutex::CreateLocal(TOwnerType) | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
@@ -221,13 +246,9 @@ real v3 function, **trap** = the game gets a stub that only matters if the game 
 | shim | 22 | euser | 1137 | User::TickCount() | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | shim | 22 | euser | 1212 | RSemaphore::Wait() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
 | shim | 22 | euser | 1214 | RMutex::Wait() | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 22 | euser | 1506 | __builtin_vec_delete | anotherworld, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snake, stacker, stackerp, stormlord, swap |
-| shim | 21 | avkon | 874 | CAknAppUi::KeySounds() | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
-| shim | 21 | avkon | 1272 | CAknKeySoundSystem::PushContextL(int) | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
 | shim | 21 | efsrv | 33 | TParseBase::DriveAndPath() const | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
 | shim | 21 | efsrv | 183 | TParse::Set(const TDesC16&, const TDesC16*, const TDesC16*) | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
 | shim | 21 | efsrv | 230 | TParse::TParse() | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
-| shim | 21 | eikcore | 17 | CEikAppUi::Application() const | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
 | shim | 21 | euser | 326 | UserSvr::DllFileName(int, TDes16&) | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
 | shim | 21 | euser | 328 | UserSvr::DllFreeTls(int) | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
 | shim | 21 | euser | 335 | UserSvr::DllSetTls(int, void*) | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
@@ -236,98 +257,103 @@ real v3 function, **trap** = the game gets a stub that only matters if the game 
 | shim | 20 | euser | 868 | RThread::RaiseException(TExcType) | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, sapphire, snake, stacker, stackerp, stormlord, swap |
 | shim | 20 | euser | 985 | RThread::SetExceptionHandler(void (*)(TExcType), unsigned long) | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, sapphire, snake, stacker, stackerp, stormlord, swap |
 | shim | 20 | euser | 1366 | TPtr8::TPtr8(unsigned char*, int) | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, sapphire, snake, stacker, stackerp, stormlord, swap |
-| shim | 18 | eikcore | 233 | CEikAppUi::ApplicationRect() const | atomanic, blocks, blocks2, candy, cannons, crystal, fireball, jewel, owngoal, redhood, rising, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
-| shim | 18 | euser | 1569 | __modsi3 | atomanic, blocks, blocks2, candy, cannons, crystal, fireball, jewel, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
+| shim | 19 | eikcore | 233 | CEikAppUi::ApplicationRect() const | atomanic, blocks, blocks2, calypso, candy, cannons, crystal, fireball, jewel, owngoal, redhood, rising, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
+| shim | 19 | euser | 1569 | __modsi3 | atomanic, blocks, blocks2, calypso, candy, cannons, crystal, fireball, jewel, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
 | shim | 17 | cone | 214 | CCoeControl::SetRect(const TRect&) | blocks, blocks2, candy, cannons, crystal, fireball, jewel, owngoal, redhood, rising, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
 | shim | 17 | eikcore | 219 | CEikDocument::CEikDocument(CEikApplication&) | blocks, blocks2, candy, cannons, crystal, fireball, jewel, owngoal, redhood, rising, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
+| shim | 16 | euser | 627 | User::LeaveIfError(int) | blocks, blocks2, calypso, candy, cannons, crystal, fireball, jewel, rising, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
 | shim | 16 | euser | 1111 | CPeriodic::Start(TTimeIntervalMicroSeconds32, TTimeIntervalMicroSeconds32, TCallBack) | blocks, blocks2, cannons, crystal, fireball, jewel, owngoal, redhood, rising, rodland, sapphire, snails, snake, stacker, stackerp, swap |
+| shim | 16 | fbscli | 110 | CFbsBitmap::SizeInPixels() const | blocks, blocks2, calypso, cannons, crystal, fireball, jewel, owngoal, redhood, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | shim | 15 | cone | 55 | CCoeControl::DrawableWindow() const | blocks, blocks2, cannons, crystal, fireball, jewel, owngoal, redhood, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | shim | 15 | cone | 160 | CCoeControl::Rect() const | blocks, blocks2, cannons, crystal, fireball, jewel, owngoal, redhood, rising, sapphire, snails, snake, stacker, stackerp, swap |
-| shim | 15 | euser | 627 | User::LeaveIfError(int) | blocks, blocks2, candy, cannons, crystal, fireball, jewel, rising, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
 | shim | 15 | euser | 738 | CPeriodic::NewL(int) | blocks, blocks2, cannons, crystal, fireball, jewel, owngoal, redhood, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | shim | 15 | euser | 1617 | __umodsi3 | blocks, blocks2, cannons, crystal, fireball, jewel, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
-| shim | 15 | fbscli | 110 | CFbsBitmap::SizeInPixels() const | blocks, blocks2, cannons, crystal, fireball, jewel, owngoal, redhood, rising, sapphire, snails, snake, stacker, stackerp, swap |
+| shim | 14 | efsrv | 18 | RFs::Connect(int) | anotherworld, atomanic, calypso, candy, cannonfodder, captaindynamo, magicpuz, nebulus, owngoal, qwak, redhood, rodland, sdancer, stormlord |
+| shim | 14 | euser | 824 | CleanupStack::PopAndDestroy() | blocks, blocks2, calypso, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
+| shim | 14 | euser | 825 | CleanupStack::PopAndDestroy(int) | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
+| shim | 14 | fbscli | 76 | CFbsBitmap::Load(const TDesC16&, long, int) | blocks, blocks2, calypso, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | shim | 13 | bitgdi | 112 | CFbsBitGc::SetDitherOrigin(const TPoint&) | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | shim | 13 | bitgdi | 120 | CFbsBitGc::SetShadowMode(int) | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | shim | 13 | bitgdi | 123 | CFbsBitGc::SetUserDisplayMode(TDisplayMode) | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
-| shim | 13 | efsrv | 18 | RFs::Connect(int) | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, owngoal, qwak, redhood, rodland, sdancer, stormlord |
+| shim | 13 | efsrv | 15 | RFsBase::Close() | anotherworld, atomanic, calypso, candy, captaindynamo, magicpuz, nebulus, owngoal, qwak, redhood, rodland, sdancer, stormlord |
+| shim | 13 | efsrv | 121 | RFile::Open(RFs&, const TDesC16&, unsigned int) | anotherworld, atomanic, calypso, candy, captaindynamo, magicpuz, nebulus, owngoal, qwak, redhood, rodland, sdancer, stormlord |
 | shim | 13 | estlib | 7 | memmove | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
-| shim | 13 | euser | 824 | CleanupStack::PopAndDestroy() | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
-| shim | 13 | euser | 825 | CleanupStack::PopAndDestroy(int) | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
+| shim | 13 | euser | 1526 | __fixdfsi | anotherworld, atomanic, calypso, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, snails, stormlord |
 | shim | 13 | fbscli | 21 | CFbsBitmap::DisplayMode() const | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
-| shim | 13 | fbscli | 76 | CFbsBitmap::Load(const TDesC16&, long, int) | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
-| shim | 12 | efsrv | 15 | RFsBase::Close() | anotherworld, atomanic, candy, captaindynamo, magicpuz, nebulus, owngoal, qwak, redhood, rodland, sdancer, stormlord |
-| shim | 12 | efsrv | 121 | RFile::Open(RFs&, const TDesC16&, unsigned int) | anotherworld, atomanic, candy, captaindynamo, magicpuz, nebulus, owngoal, qwak, redhood, rodland, sdancer, stormlord |
+| shim | 12 | bitgdi | 111 | CFbsBitGc::SetClippingRegion(const TRegion*) | anotherworld, atomanic, calypso, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
+| shim | 12 | cone | 231 | CCoeControl::Window() const | anotherworld, atomanic, calypso, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
 | shim | 12 | euser | 211 | User::CompressAllHeaps() | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snake, stacker, stackerp, swap |
-| shim | 12 | euser | 1526 | __fixdfsi | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, snails, stormlord |
-| shim | 11 | bitgdi | 111 | CFbsBitGc::SetClippingRegion(const TRegion*) | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
-| shim | 11 | cone | 231 | CCoeControl::Window() const | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
+| shim | 12 | ws32 | 348 | CDirectScreenAccess::NewL(RWsSession&, CWsScreenDevice&, RWindowBase&, MDirectScreenAccess | anotherworld, atomanic, calypso, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
+| shim | 12 | ws32 | 350 | CDirectScreenAccess::StartL() | anotherworld, atomanic, calypso, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
+| shim | 11 | avkon | 1529 | CAknAppUi::SetKeyBlockMode(TAknKeyBlockMode) | anotherworld, atomanic, calypso, candy, cannonfodder, captaindynamo, nebulus, qwak, rodland, sdancer, stormlord |
+| shim | 11 | bitgdi | 136 | CFbsScreenDevice::Update() | anotherworld, atomanic, calypso, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | shim | 11 | cone | 315 | CCoeControl::SetMopParent(MObjectProvider*) | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
+| shim | 11 | efsrv | 151 | RFile::Replace(RFs&, const TDesC16&, unsigned int) | anotherworld, atomanic, calypso, candy, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
 | shim | 11 | euser | 35 | User::AllocL(int) | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
 | shim | 11 | euser | 243 | Mem::Copy(void*, const void*, int) | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
-| shim | 11 | ws32 | 348 | CDirectScreenAccess::NewL(RWsSession&, CWsScreenDevice&, RWindowBase&, MDirectScreenAccess | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
-| shim | 11 | ws32 | 350 | CDirectScreenAccess::StartL() | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
-| shim | 10 | avkon | 1529 | CAknAppUi::SetKeyBlockMode(TAknKeyBlockMode) | anotherworld, atomanic, candy, cannonfodder, captaindynamo, nebulus, qwak, rodland, sdancer, stormlord |
-| shim | 10 | bitgdi | 136 | CFbsScreenDevice::Update() | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
-| shim | 10 | efsrv | 151 | RFile::Replace(RFs&, const TDesC16&, unsigned int) | anotherworld, atomanic, candy, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
+| shim | 11 | euser | 1108 | CIdle::Start(TCallBack) | anotherworld, atomanic, calypso, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, sdancer, stormlord |
+| shim | 11 | euser | 1512 | __divdf3 | anotherworld, atomanic, calypso, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, snails, stormlord |
+| shim | 10 | avkon | 2053 | CAknDocument::CAknDocument(CEikApplication&) | anotherworld, atomanic, calypso, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
+| shim | 10 | cone | 201 | CCoeControl::SetExtentToWholeScreen() | anotherworld, atomanic, calypso, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
+| shim | 10 | efsrv | 185 | RFile::Size(int&) const | anotherworld, calypso, candy, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
+| shim | 10 | efsrv | 194 | RFile::Write(const TDesC8&) | anotherworld, calypso, captaindynamo, magicpuz, nebulus, owngoal, qwak, redhood, rodland, stormlord |
 | shim | 10 | eikcore | 32 | CEikAppUi::ClientRect() const | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, owngoal, qwak, redhood, rodland, stormlord |
-| shim | 10 | euser | 1108 | CIdle::Start(TCallBack) | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, sdancer, stormlord |
-| shim | 10 | euser | 1512 | __divdf3 | anotherworld, atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, snails, stormlord |
-| shim | 9 | avkon | 2053 | CAknDocument::CAknDocument(CEikApplication&) | anotherworld, atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
-| shim | 9 | cone | 201 | CCoeControl::SetExtentToWholeScreen() | anotherworld, atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
-| shim | 9 | efsrv | 185 | RFile::Size(int&) const | anotherworld, candy, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
-| shim | 9 | efsrv | 194 | RFile::Write(const TDesC8&) | anotherworld, captaindynamo, magicpuz, nebulus, owngoal, qwak, redhood, rodland, stormlord |
+| shim | 10 | euser | 695 | TTime::MicroSecondsFrom(TTime) const | anotherworld, atomanic, calypso, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
+| shim | 10 | plpvariant | 6 | PlpVariant::GetMachineIdL(TBuf<128>&) | anotherworld, atomanic, calypso, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, sdancer, stormlord |
+| shim | 10 | ws32 | 109 | RWsSession::Flush() | anotherworld, atomanic, calypso, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | shim | 9 | euser | 9 | UserSvr::AddEvent(const TRawEvent&) | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
 | shim | 9 | euser | 628 | User::LeaveIfNull(void*) | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
-| shim | 9 | euser | 695 | TTime::MicroSecondsFrom(TTime) const | anotherworld, atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | shim | 9 | euser | 970 | UserSvr::ScreenInfo(TDes8&) | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
 | shim | 9 | euser | 1071 | TRawEvent::Set(TRawEvent::TType) | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
 | shim | 9 | euser | 1379 | TInt64::TInt64(int) | anotherworld, atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | shim | 9 | hal | 1 | HAL::Get(HALData::TAttribute, int&) | anotherworld, atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
-| shim | 9 | ws32 | 109 | RWsSession::Flush() | anotherworld, atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | shim | 8 | avkon | 1213 | CAknKeySoundSystem::PopContext() | anotherworld, atomanic, cannonfodder, captaindynamo, nebulus, qwak, rodland, stormlord |
 | shim | 8 | cone | 8 | CCoeEnv::AddForegroundObserverL(MCoeForegroundObserver&) | atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
+| shim | 8 | efsrv | 136 | RFile::Read(TDes8&) const | anotherworld, calypso, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | shim | 8 | euser | 404 | Math::FRand(TInt64&) | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | shim | 8 | euser | 416 | Mem::Fill(void*, int, TChar) | anotherworld, atomanic, candy, captaindynamo, magicpuz, qwak, sdancer, stormlord |
+| shim | 8 | euser | 729 | HBufC8::NewL(int) | anotherworld, calypso, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
+| shim | 8 | euser | 748 | CIdle::New(int) | anotherworld, calypso, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, stormlord |
 | shim | 8 | euser | 1381 | TPtr16::TPtr16(unsigned short*, int) | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | shim | 8 | euser | 1540 | TInt64::operator<(const TInt64&) const | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | shim | 8 | euser | 1557 | TInt64::operator-(const TInt64&) const | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
-| shim | 8 | plpvariant | 6 | PlpVariant::GetMachineIdL(TBuf<128>&) | anotherworld, atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, stormlord |
 | shim | 7 | cone | 166 | CCoeEnv::RemoveForegroundObserver(MCoeForegroundObserver&) | atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, stormlord |
-| shim | 7 | efsrv | 136 | RFile::Read(TDes8&) const | anotherworld, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
-| shim | 7 | euser | 729 | HBufC8::NewL(int) | anotherworld, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
-| shim | 7 | euser | 748 | CIdle::New(int) | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, stormlord |
 | shim | 6 | efsrv | 138 | RFile::Read(TDes8&, int) const | atomanic, candy, magicpuz, owngoal, redhood, sdancer |
 | shim | 6 | estlib | 133 | qsort | crystal, rising, sapphire, stacker, stackerp, swap |
+| shim | 5 | efsrv | 162 | RFile::Seek(TSeek, int&) const | atomanic, calypso, candy, magicpuz, sdancer |
+| shim | 5 | euser | 630 | User::Leave(int) | anotherworld, atomanic, calypso, magicpuz, nebulus |
+| shim | 5 | euser | 1431 | TBufBase8::TBufBase8(int) | atomanic, calypso, owngoal, redhood, sdancer |
 | shim | 4 | efsrv | 25 | RFile::Create(RFs&, const TDesC16&, unsigned int) | candy, owngoal, redhood, sdancer |
-| shim | 4 | efsrv | 162 | RFile::Seek(TSeek, int&) const | atomanic, candy, magicpuz, sdancer |
-| shim | 4 | euser | 630 | User::Leave(int) | anotherworld, atomanic, magicpuz, nebulus |
+| shim | 4 | euser | 397 | User::Exit(int) | calypso, candy, rodland, sdancer |
+| shim | 4 | euser | 1369 | TRect::TRect() | calypso, candy, owngoal, redhood |
+| shim | 4 | euser | 1454 | __adddf3 | calypso, candy, sdancer, snails |
+| shim | 3 | avkon | 293 | CompleteWithAppPath(TDes16&) | calypso, candy, sdancer |
 | shim | 3 | efsrv | 196 | RFile::Write(const TDesC8&, int) | atomanic, candy, sdancer |
 | shim | 3 | euser | 13 | CActiveScheduler::Add(CActive*) | atomanic, candy, sdancer |
-| shim | 3 | euser | 397 | User::Exit(int) | candy, rodland, sdancer |
+| shim | 3 | euser | 116 | CArrayFixBase::At(int) const | owngoal, redhood, sdancer |
+| shim | 3 | euser | 557 | CArrayFixBase::InsertL(int, const void*) | owngoal, redhood, sdancer |
 | shim | 3 | euser | 709 | Mem::Move(void*, const void*, int) | atomanic, candy, sdancer |
 | shim | 3 | euser | 809 | User::Panic(const TDesC16&, int) | owngoal, redhood, snails |
+| shim | 3 | euser | 939 | CArrayFixBase::Reset() | owngoal, redhood, sdancer |
 | shim | 3 | euser | 962 | CActive::RunError(int) | atomanic, candy, sdancer |
-| shim | 3 | euser | 1369 | TRect::TRect() | candy, owngoal, redhood |
-| shim | 3 | euser | 1431 | TBufBase8::TBufBase8(int) | atomanic, owngoal, redhood |
 | shim | 3 | euser | 1432 | TBufBase8::TBufBase8(int, int) | atomanic, candy, sdancer |
-| shim | 3 | euser | 1454 | __adddf3 | candy, sdancer, snails |
-| shim | 2 | avkon | 293 | CompleteWithAppPath(TDes16&) | candy, sdancer |
+| shim | 3 | euser | 1579 | __negdf2 | calypso, candy, sdancer |
 | shim | 2 | efsrv | 29 | RFs::Delete(const TDesC16&) | candy, sdancer |
 | shim | 2 | efsrv | 50 | RFile::Flush() | candy, sdancer |
+| shim | 2 | efsrv | 142 | RFile::Read(int, TDes8&, int) const | atomanic, calypso |
 | shim | 2 | efsrv | 146 | RFs::Rename(const TDesC16&, const TDesC16&) | candy, sdancer |
 | shim | 2 | efsrv | 178 | RFs::SetSessionPath(const TDesC16&) | atomanic, magicpuz |
 | shim | 2 | efsrv | 188 | RFile::Temp(RFs&, const TDesC16&, TBuf<256>&, unsigned int) | candy, sdancer |
 | shim | 2 | eikcore | 44 | CEikonEnv::CreateBitmapL(const TDesC16&, int) | owngoal, redhood |
+| shim | 2 | estlib | 21 | cos | atomanic, calypso |
+| shim | 2 | estlib | 22 | sin | atomanic, calypso |
 | shim | 2 | euser | 75 | TDes8::AppendNum(unsigned int, TRadix) | owngoal, redhood |
-| shim | 2 | euser | 116 | CArrayFixBase::At(int) const | owngoal, redhood |
 | shim | 2 | euser | 202 | Mem::Compare(const unsigned char*, int, const unsigned char*, int) | candy, sdancer |
-| shim | 2 | euser | 557 | CArrayFixBase::InsertL(int, const void*) | owngoal, redhood |
 | shim | 2 | euser | 728 | CIdle::NewL(int) | candy, sdancer |
 | shim | 2 | euser | 875 | User::ReAlloc(void*, int) | candy, sdancer |
 | shim | 2 | euser | 927 | RThread::RequestComplete(TRequestStatus*&, int) const | candy, sdancer |
-| shim | 2 | euser | 939 | CArrayFixBase::Reset() | owngoal, redhood |
 | shim | 2 | euser | 979 | CActive::SetActive() | candy, sdancer |
+| shim | 2 | euser | 1166 | TTime::UniversalTime() | atomanic, calypso |
 | shim | 2 | euser | 1255 | CArrayFixBase::~CArrayFixBase() | owngoal, redhood |
 | shim | 2 | euser | 1265 | CActive::~CActive() | candy, sdancer |
 | shim | 2 | euser | 1281 | TBufBase16::TBufBase16(const unsigned short*, int) | candy, sdancer |
@@ -337,60 +363,105 @@ real v3 function, **trap** = the game gets a stub that only matters if the game 
 | shim | 2 | euser | 1395 | CActive::CActive(int) | candy, sdancer |
 | shim | 2 | euser | 1406 | TPtrC16::TPtrC16() | candy, sdancer |
 | shim | 2 | euser | 1496 | TInt64::operator=(int) | magicpuz, rodland |
+| shim | 2 | euser | 1513 | __divsf3 | calypso, sdancer |
+| shim | 2 | euser | 1527 | __fixsfsi | calypso, sdancer |
 | shim | 2 | euser | 1534 | __gtdf2 | redhood, snails |
 | shim | 2 | euser | 1541 | __ltdf2 | redhood, snails |
-| shim | 2 | euser | 1579 | __negdf2 | candy, sdancer |
+| shim | 2 | euser | 1571 | __mulsf3 | calypso, sdancer |
+| shim | 2 | euser | 1581 | __nesf2 | calypso, sdancer |
+| shim | 2 | msgs | 151 | CMsvSession::OpenSyncL(MMsvSessionObserver&) | calypso, sdancer |
 | shim | 2 | ws32 | 58 | CWsBitmap::Create(const TSize&, TDisplayMode) | owngoal, redhood |
 | shim | 2 | ws32 | 289 | CWsBitmap::CWsBitmap(RWsSession&) | owngoal, redhood |
+| shim | 1 | apgrfx | 1 | TApaTask::TApaTask(RWsSession&) | calypso |
+| shim | 1 | apgrfx | 50 | TApaTask::KillTask() | calypso |
+| shim | 1 | apgrfx | 92 | TApaTask::SetWgId(int) | calypso |
+| shim | 1 | cone | 56 | CCoeControl::EnableDragEvents() | calypso |
+| shim | 1 | cone | 114 | CCoeControl::IsFocused() const | calypso |
+| shim | 1 | cone | 202 | CCoeControl::SetExtent(const TPoint&, const TSize&) | calypso |
+| shim | 1 | cone | 203 | CCoeControl::SetFocus(int, TDrawNow) | calypso |
 | shim | 1 | efsrv | 1 | CDir::operator[](int) const | atomanic |
 | shim | 1 | efsrv | 3 | TParseBase::AddDir(const TDesC16&) | atomanic |
 | shim | 1 | efsrv | 24 | CDir::Count() const | atomanic |
 | shim | 1 | efsrv | 58 | RFs::GetDir(const TDesC16&, unsigned int, unsigned int, CDir*&, CDir*&) const | atomanic |
 | shim | 1 | efsrv | 128 | TParseBase::PopDir() | atomanic |
-| shim | 1 | efsrv | 142 | RFile::Read(int, TDes8&, int) const | atomanic |
-| shim | 1 | estlib | 21 | cos | atomanic |
-| shim | 1 | estlib | 22 | sin | atomanic |
+| shim | 1 | eikcore | 10 | CEikonEnv::AlertWin(const TDesC16&, const TDesC16&) | calypso |
+| shim | 1 | eikcore | 95 | CEikonEnv::InfoWinL(const TDesC16&, const TDesC16&) | calypso |
+| shim | 1 | eikcore | 251 | CEikAppUi::HandleWsEventL(const TWsEvent&, CCoeControl*) | calypso |
+| shim | 1 | estlib | 20 | atan | calypso |
+| shim | 1 | estlib | 40 | sqrt | calypso |
 | shim | 1 | estlib | 104 | exit | snails |
+| shim | 1 | etel | 204 | RTelServer::RTelServer() | sdancer |
+| shim | 1 | etel | 209 | RCall::RCall() | sdancer |
+| shim | 1 | etel | 210 | RLine::RLine() | sdancer |
+| shim | 1 | etel | 211 | RPhone::RPhone() | sdancer |
+| shim | 1 | euser | 501 | TInt64::GetTInt() const | calypso |
+| shim | 1 | euser | 502 | TInt64::GetTReal() const | calypso |
 | shim | 1 | euser | 752 | CPeriodic::New(int) | rodland |
 | shim | 1 | euser | 869 | Math::Rand(TInt64&) | owngoal |
 | shim | 1 | euser | 1021 | TRect::SetRect(const TPoint&, const TSize&) | candy |
-| shim | 1 | euser | 1166 | TTime::UniversalTime() | atomanic |
 | shim | 1 | euser | 1259 | CActiveScheduler::~CActiveScheduler() | rodland |
 | shim | 1 | euser | 1263 | CIdle::~CIdle() | atomanic |
+| shim | 1 | euser | 1282 | TBufBase16::TBufBase16(const TDesC16&, int) | calypso |
 | shim | 1 | euser | 1360 | CIdle::CIdle(int) | atomanic |
 | shim | 1 | euser | 1382 | TPtr16::TPtr16(unsigned short*, int, int) | atomanic |
-| shim | 1 | euser | 1513 | __divsf3 | sdancer |
-| shim | 1 | euser | 1527 | __fixsfsi | sdancer |
+| shim | 1 | euser | 1385 | TPtrC8::TPtrC8(const unsigned char*) | calypso |
+| shim | 1 | euser | 1392 | TRealX::TRealX(double) | calypso |
+| shim | 1 | euser | 1393 | TRealX::TRealX(float) | calypso |
+| shim | 1 | euser | 1455 | __addsf3 | calypso |
+| shim | 1 | euser | 1524 | __eqsf2 | calypso |
+| shim | 1 | euser | 1525 | __extendsfdf2 | calypso |
+| shim | 1 | euser | 1529 | __floatsisf | calypso |
 | shim | 1 | euser | 1530 | TInt64::operator>=(const TInt64&) const | magicpuz |
+| shim | 1 | euser | 1531 | __gedf2 | calypso |
+| shim | 1 | euser | 1532 | __gesf2 | calypso |
 | shim | 1 | euser | 1533 | TInt64::operator>(const TInt64&) const | magicpuz |
-| shim | 1 | euser | 1571 | __mulsf3 | sdancer |
-| shim | 1 | euser | 1581 | __nesf2 | sdancer |
+| shim | 1 | euser | 1535 | __gtsf2 | calypso |
+| shim | 1 | euser | 1538 | __lesf2 | calypso |
+| shim | 1 | euser | 1542 | __ltsf2 | calypso |
+| shim | 1 | euser | 1580 | __negsf2 | calypso |
+| shim | 1 | euser | 1587 | TRealX::__opUi() | calypso |
+| shim | 1 | euser | 1614 | __subsf3 | calypso |
+| shim | 1 | euser | 1615 | __truncdfsf2 | calypso |
+| shim | 1 | fbscli | 42 | CFbsBitmap::GetPixel(TRgb&, const TPoint&) const | calypso |
+| shim | 1 | gsmu | 130 | CSmsPDU::SetServiceCenterAddressL(const TDesC16&) | sdancer |
+| shim | 1 | gsmu | 159 | CSmsPDU::ToFromAddress() const | sdancer |
+| shim | 1 | msgs | 136 | CClientMtmRegistry::NewL(CMsvSession&, TTimeIntervalMicroSeconds32) | sdancer |
+| shim | 1 | msgs | 141 | CClientMtmRegistry::NewMtmL(TUid) | sdancer |
+| shim | 1 | msgs | 218 | CBaseMtm::SwitchCurrentEntryL(long) | sdancer |
+| shim | 1 | msgs | 261 | CMsvEntrySelection::CMsvEntrySelection() | sdancer |
+| shim | 1 | msgs | 275 | TMsvEntry::TMsvEntry() | sdancer |
+| shim | 1 | msgs | 276 | TMsvEntry::TMsvEntry(const TMsvEntry&) | sdancer |
+| shim | 1 | msgs | 284 | CMsvEntry::ChangeL(const TMsvEntry&) | sdancer |
+| shim | 1 | msgs | 286 | CMsvEntry::CreateL(TMsvEntry&) | sdancer |
+| shim | 1 | smcm | 42 | CSmsNumber::Address() const | sdancer |
 | shim | 1 | sysagt | 18 | RSystemAgent::RSystemAgent() | rodland |
 | shim | 1 | sysagt | 20 | RSystemAgentBase::Connect() | rodland |
+| shim | 1 | ws32 | 139 | RWindowGroup::Identifier() const | calypso |
 | shim | 1 | ws32 | 245 | RWindowBase::Size() const | candy |
-| direct | 24 | euser | 2 | memcpy | anotherworld, atomanic, blocks, blocks2, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
-| direct | 22 | estlib | 9 | strlen | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
+| shim | 1 | ws32 | 300 | RWsSession::GetDefModeMaxNumColors(int&, int&) const | calypso |
+| direct | 25 | euser | 2 | memcpy | anotherworld, atomanic, blocks, blocks2, calypso, candy, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, stormlord, swap |
+| direct | 23 | estlib | 9 | strlen | anotherworld, atomanic, blocks, blocks2, calypso, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | direct | 22 | estlib | 49 | fclose | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | direct | 22 | estlib | 62 | fread | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | direct | 22 | estlib | 65 | fseek | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | direct | 22 | estlib | 67 | ftell | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | direct | 22 | estlib | 178 | strcat | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | direct | 21 | euser | 99 | TDesC16::AtC(int) const | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, rodland, sapphire, snake, stacker, stackerp, stormlord, swap |
+| direct | 20 | estlib | 82 | sprintf | anotherworld, blocks, blocks2, calypso, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
 | direct | 20 | euser | 855 | TDesC8::Ptr() const | anotherworld, atomanic, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, magicpuz, nebulus, qwak, rising, sapphire, snake, stacker, stackerp, stormlord, swap |
-| direct | 19 | estlib | 82 | sprintf | anotherworld, blocks, blocks2, cannonfodder, cannons, captaindynamo, crystal, fireball, jewel, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
-| direct | 17 | estlib | 181 | strcpy | anotherworld, blocks, blocks2, cannons, captaindynamo, crystal, fireball, jewel, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, swap |
-| direct | 17 | euser | 1 | memset | blocks, blocks2, candy, cannonfodder, cannons, crystal, fireball, jewel, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
-| direct | 15 | estlib | 134 | rand | blocks, blocks2, cannons, captaindynamo, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
-| direct | 15 | euser | 933 | User::ResetInactivityTime() | anotherworld, atomanic, blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
+| direct | 18 | estlib | 181 | strcpy | anotherworld, blocks, blocks2, calypso, cannons, captaindynamo, crystal, fireball, jewel, qwak, rising, rodland, sapphire, snails, snake, stacker, stackerp, swap |
+| direct | 18 | euser | 1 | memset | blocks, blocks2, calypso, candy, cannonfodder, cannons, crystal, fireball, jewel, rising, rodland, sapphire, sdancer, snails, snake, stacker, stackerp, swap |
+| direct | 16 | estlib | 134 | rand | blocks, blocks2, calypso, cannons, captaindynamo, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, stormlord, swap |
+| direct | 16 | euser | 933 | User::ResetInactivityTime() | anotherworld, atomanic, blocks, blocks2, calypso, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
+| direct | 15 | estlib | 3 | malloc | blocks, blocks2, calypso, cannons, captaindynamo, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | direct | 15 | euser | 1086 | TRect::Size() const | blocks, blocks2, cannons, crystal, fireball, jewel, owngoal, redhood, rising, sapphire, snails, snake, stacker, stackerp, swap |
-| direct | 14 | estlib | 3 | malloc | blocks, blocks2, cannons, captaindynamo, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
+| direct | 14 | estlib | 6 | free | blocks, blocks2, calypso, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
+| direct | 14 | estlib | 128 | atoi | blocks, blocks2, calypso, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
+| direct | 14 | estlib | 136 | srand | blocks, blocks2, calypso, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | direct | 13 | estlib | 5 | realloc | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
-| direct | 13 | estlib | 6 | free | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | direct | 13 | estlib | 59 | fprintf | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | direct | 13 | estlib | 68 | fwrite | blocks, blocks2, cannonfodder, cannons, crystal, fireball, jewel, rising, sapphire, snake, stacker, stackerp, swap |
 | direct | 13 | estlib | 83 | sscanf | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
-| direct | 13 | estlib | 128 | atoi | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
-| direct | 13 | estlib | 136 | srand | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | direct | 13 | estlib | 174 | memcmp | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | direct | 13 | estlib | 177 | strcasecmp | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
 | direct | 13 | estlib | 179 | strchr | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snails, snake, stacker, stackerp, swap |
@@ -406,37 +477,47 @@ real v3 function, **trap** = the game gets a stub that only matters if the game 
 | direct | 12 | estlib | 180 | strcmp | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snake, stacker, stackerp, swap |
 | direct | 12 | estlib | 188 | strncpy | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snake, stacker, stackerp, swap |
 | direct | 12 | euser | 852 | TDes16::PtrZ() | blocks, blocks2, cannons, crystal, fireball, jewel, rising, sapphire, snake, stacker, stackerp, swap |
+| direct | 11 | euser | 91 | TDes16::Append(const TDesC16&) | anotherworld, calypso, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
+| direct | 11 | euser | 98 | TDesC8::AtC(int) const | anotherworld, atomanic, calypso, captaindynamo, magicpuz, nebulus, owngoal, qwak, redhood, rodland, stormlord |
 | direct | 11 | euser | 476 | User::Free(void*) | anotherworld, atomanic, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
-| direct | 10 | euser | 91 | TDes16::Append(const TDesC16&) | anotherworld, candy, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, sdancer, stormlord |
-| direct | 10 | euser | 98 | TDesC8::AtC(int) const | anotherworld, atomanic, captaindynamo, magicpuz, nebulus, owngoal, qwak, redhood, rodland, stormlord |
-| direct | 9 | euser | 251 | TDes16::Copy(const TDesC16&) | anotherworld, atomanic, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
+| direct | 10 | euser | 251 | TDes16::Copy(const TDesC16&) | anotherworld, atomanic, calypso, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | direct | 8 | euser | 89 | TDes16::Append(TChar) | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
+| direct | 8 | euser | 317 | HBufC8::Des() | anotherworld, calypso, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | direct | 8 | euser | 467 | TDes16::Format(TRefByValue<const TDesC16>, ...) | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | direct | 7 | euser | 85 | TDes8::Append(TChar) | anotherworld, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
-| direct | 7 | euser | 317 | HBufC8::Des() | anotherworld, captaindynamo, magicpuz, nebulus, qwak, rodland, stormlord |
 | direct | 7 | euser | 1029 | TSize::SetSize(int, int) | anotherworld, cannonfodder, captaindynamo, magicpuz, nebulus, qwak, stormlord |
-| direct | 5 | estlib | 291 | CloseSTDLIB | anotherworld, captaindynamo, qwak, rodland, stormlord |
+| direct | 6 | estlib | 291 | CloseSTDLIB | anotherworld, calypso, captaindynamo, qwak, rodland, stormlord |
 | direct | 4 | euser | 45 | User::Alloc(int) | atomanic, candy, magicpuz, sdancer |
 | direct | 4 | euser | 1409 | TPtrC16::TPtrC16(const TDesC16&) | anotherworld, magicpuz, qwak, rodland |
 | direct | 3 | euser | 856 | TDesC16::Ptr() const | atomanic, candy, sdancer |
 | direct | 2 | avkon | 880 | LatinPlain12() | candy, sdancer |
+| direct | 2 | euser | 244 | TDes8::Copy(const unsigned char*) | atomanic, calypso |
+| direct | 2 | euser | 247 | TDes8::Copy(const TDesC16&) | atomanic, calypso |
 | direct | 2 | euser | 694 | UserHal::MemoryInfo(TDes8&) | candy, sdancer |
 | direct | 2 | euser | 836 | RDebug::Print(TRefByValue<const TDesC16>, ...) | candy, sdancer |
+| direct | 1 | bafl | 33 | BaflUtils::DriveAndPathFromFullName(const TDesC16&) | calypso |
 | direct | 1 | estlib | 54 | fgetc | rodland |
 | direct | 1 | estlib | 56 | fgets | snails |
 | direct | 1 | estlib | 60 | fputc | rodland |
 | direct | 1 | estlib | 126 | abs | snails |
+| direct | 1 | estlib | 157 | time | calypso |
 | direct | 1 | euser | 86 | TDes8::Append(const unsigned char*, int) | atomanic |
-| direct | 1 | euser | 244 | TDes8::Copy(const unsigned char*) | atomanic |
-| direct | 1 | euser | 247 | TDes8::Copy(const TDesC16&) | atomanic |
+| direct | 1 | euser | 87 | TDes8::Append(const TDesC8&) | calypso |
+| direct | 1 | euser | 250 | TDes16::Copy(const TDesC8&) | calypso |
+| direct | 1 | euser | 415 | TDes16::FillZ(int) | sdancer |
+| direct | 1 | euser | 417 | TDes8::Fill(TChar) | calypso |
 | direct | 1 | euser | 621 | RThread::Kill(int) | rodland |
 | direct | 1 | euser | 625 | User::Language() | rodland |
+| direct | 1 | euser | 688 | TDesC16::MatchF(const TDesC16&) const | calypso |
 | direct | 1 | euser | 1244 | TDes8::ZeroTerminate() | atomanic |
+| direct | 1 | euser | 1408 | TPtrC16::TPtrC16(const unsigned short*, int) | sdancer |
 | direct | 1 | ezlib | 47 | crc32 | magicpuz |
 | direct | 1 | ezlib | 56 | get_crc_table | magicpuz |
 | direct | 1 | ezlib | 57 | inflateEnd | magicpuz |
 | direct | 1 | ezlib | 58 | inflateInit2_ | magicpuz |
 | direct | 1 | ezlib | 64 | inflate | magicpuz |
+| direct | 1 | mediaclientimage | 23 | CMdaImageFileToBitmapUtility::NewL(MMdaImageUtilObserver&, CMdaServer*) | calypso |
+| direct | 1 | mediaclientimage | 26 | CMdaImageFileToBitmapUtility::OpenL(const TDesC16&, TMdaClipFormat*, TMdaPackage*, TMdaPac | calypso |
 
 ## 3. Static prediction vs device runs
 
@@ -446,6 +527,7 @@ real v3 function, **trap** = the game gets a stub that only matters if the game 
 | Atomanic | 100 | 0 | 100 | harmless so far |
 | Aqua Block | 95 | 0 | 95 | harmless so far |
 | Aqua Block Plus | 95 | 0 | 95 | harmless so far |
+| Calypso | 96 | 0 | 96 | harmless so far |
 | Candy | 96 | 0 | 96 | harmless so far |
 | Cannon Fodder | 98 | 0 | 98 | harmless so far |
 | Cannons | 95 | 0 | 95 | harmless so far |
@@ -461,7 +543,7 @@ real v3 function, **trap** = the game gets a stub that only matters if the game 
 | Rising Diamonds | 95 | 0 | 95 | harmless so far |
 | Rodland | 103 | 0 | 103 | harmless so far |
 | Sapphire Spires | 95 | 0 | 95 | harmless so far |
-| Hell Striker | 96 | 0 | 96 | harmless so far |
+| Hell Striker | 116 | 0 | 116 | harmless so far |
 | Snails | 95 | 0 | 95 | harmless so far |
 | Snake | 95 | 0 | 95 | harmless so far |
 | Stone Stacker | 95 | 0 | 95 | harmless so far |
@@ -469,4 +551,4 @@ real v3 function, **trap** = the game gets a stub that only matters if the game 
 | Stormlord | 98 | 0 | 98 | harmless so far |
 | Sunstone Swap | 95 | 0 | 95 | harmless so far |
 
-**Traps reached on a device: none, in all 26 games.** The traps are stubs that no tested run has called.
+**Traps reached on a device: none, in all 27 games.** The traps are stubs that no tested run has called.

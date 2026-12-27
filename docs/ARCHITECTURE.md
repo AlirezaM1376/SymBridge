@@ -95,6 +95,8 @@ Rules every shim obeys (full list: cookbook, section 1):
   state (`TOldThreadState`: trap chain, cleanup depth, TLS, "is a game thread").
 - **Callbacks.** Anything that calls old code (a `CIdle` callback, `RunL`, a thread entry, `qsort`'s comparator) goes
   through `TOldRt`, never straight. This is why callback-taking functions can never be direct binds.
+- **Registers.** Old code may return with r7-r11 changed. The hand-assembled call helpers (`KCall1Code`, `KCallACode`) push
+  and pop `r4-r12`, so the host (built with frame pointers) never sees the damage (cookbook, mistake 28).
 
 ### 5.2 Objects: the host owns the *class*, the game owns the *bytes*
 
@@ -116,7 +118,7 @@ Two facts about this layer turned out to matter more than expected:
 - **Layouts are verified, never guessed.** Each size/offset in `LAYOUT_FACTS.md` is marked as *general* (true for all tested
   games), *per game* (a profile key), or *host choice* (nothing in the game depends on it).
 - **Old heap memory is zero.** Old games read memory they never wrote. The old heap handed out fresh zeros, S60 3rd reuses
-  freed cells. Every allocation shim therefore returns **zeroed** memory (`User::AllocZ`).
+  freed cells. Every allocation shim therefore returns **zeroed** memory (`User::AllocZ`) when `gCaps.iSymbian3Plus` is set.
 
 ### 5.3 The framework fakes (`eikshim`, `ctlreg`, `lhgui`, `legacygame`)
 
@@ -169,9 +171,12 @@ The part of the project that makes it more than a pile of hacks:
   (expected numbers). `tools/check_all.py` recomputes the predictions from the maps and registry and compares them with the
   baselines: a registry or direct-bind change that silently moves a game is caught on the PC.
 - **A log written for diagnosis.** `logging=1` keeps one line per decision. `logging=2` adds a crash flight recorder: the last
-  64 calls from old code into the host (tag, arguments, return address); after a panic, return address minus the logged
-  `game: chunk` address is the offset in the `.app` to disassemble ("Reading a crash" in BRINGING_UP_A_GAME).
-
+  128 calls from old code into the host (tag, arguments, return address); after a panic, return address minus the logged
+  `game: chunk` address is the offset in the `.app` to disassemble ("Reading a crash" in BRINGING_UP_A_GAME). It also starts a
+  PC sampler thread (`PcSample`) that records where the UI thread is every millisecond and keeps a copy of its stack; after a
+  hardware fault (`KERN-EXEC 3`) the log holds the faulting pc, fault address and registers. The sampler slows the game a
+  little, so it exists only at `logging=2`.
+ 
 ## 7. What this is not
 
 - Not a CPU emulator: THUMB-only images and self-modifying tricks are out of scope; code is ARM and runs natively.

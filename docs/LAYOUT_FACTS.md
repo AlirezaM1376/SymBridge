@@ -106,6 +106,7 @@ numbering as step0's `own`/`slot_imports`.)
 | key scan codes of the Captain Dynamo handler (`0x0e` left ... `0xa5` right softkey) | comment in `legacygame.cpp:OfferKey` | - | information only, the host passes scan codes unchanged |
 | key plain | profile key (only used for Snails game) | 0 as default (1 = the control-stack route also gets the plain EEventKey) | **GAME**; Snails |
 | auto_cmd (command id sent once to the game's AppUi::HandleCommandL after start-up) | profile key (only used for Snails game) | 0=none as default, 1 for Snails | **GAME**; Snails |
+| `lead_site` (profile key, `profile.cpp`) | `memshim.cpp:ShimBuiltinNew` / `ShimBuiltinDelete` | `0` = off. Otherwise the code offset (decimal or `0x` hex, low 20 bits of the return address of the `new[]` call) of an allocation that needs spare room **in front** of its buffer. That buffer is allocated `0x1000` bytes larger (and at least `0x20000` bytes) and the game gets `base + 0x1000`; the delete shim gives the real base back. | **GAME**; Snails (`lead_site=17796`, i.e. `0x4584`): the game draws a few pixels just before the start of its screen buffer and overwrote the heap cell header, so freeing the level died with `USER 44` |
 | `belle_fixes` (profile key) | `hostcaps.cpp:HostCaps_Init` | `-1` = auto (decided by the marker file, section 11); `0` = behave like a pre-Symbian^3 phone; `1` = behave like Symbian^3+, which also forces the 8-bit palette mapping on an S60v3 phone (proves the table gives the same picture there) | **GAME** (a per-phone test switch) |
 
 **The stop-state trick is the one to look at first on a second game.** It reads and **writes** through a pointer that comes out of the game's own memory. A game with a different layout must have `stop_state_tls=0` in its profile; the host logs `exit trick applied (tls .., block ..): state a -> b` or `exit trick not applied` so the log shows which happened.
@@ -145,7 +146,8 @@ numbering as step0's `own`/`slot_imports`.)
 | constant | where | why it is there |
 |---|---|---|
 | trap/trace stub = **13 words / 52 bytes** | `iatfill.h:KIatStubSize`, `iatfill.cpp:MakeStub` | the host's own code, see the cookbook 1.1 |
-| call helpers (`KSetJmpCode`, `KLongJmpCode`, `KCall1Code`, `KCallACode`, `KTrapCode`) | `oldrt.cpp` | hand-assembled ARM, KCall1Code/KCallACode: push {r4-r12,lr}, saves every callee-saved register and keeps sp 8-aligned; KTrapCode: 4 registers pushed. (`sp` stays 8-aligned for the callee) |
+| call helpers `KCall1Code`, `KCallACode` | `oldrt.cpp` | hand-assembled ARM; `push {r4-r12,lr}` ... `pop {r4-r12,pc}` (10 registers = 40 bytes). **Every callee-saved register is preserved**, because old code may return with r7-r11 changed (HellStriker's idle callback came back with `r11 = 0xffffffed`, and the host, built with frame pointers, faulted on its next use of `fp`); `sp` also stays 8-aligned for the callee. Do not shrink the push list. |
+| call helpers `KSetJmpCode`, `KLongJmpCode`, `KTrapCode` | `oldrt.cpp` | hand-assembled ARM: `KTrapCode` keeps its own 4-register push so that `sp` stays 8-aligned for the callee |
 | `KMaxOldThreads` 8, `KMaxActive` 16, `KMaxSched` 8, `KMaxDerivedIdle` 8, `KMaxParse` 128, `KMaxBufs` 8, `KMaxSlots` 8, `KSigQueue` 8, `KMax` 16 (ctlreg) | the files named | table sizes, not layouts. A full table logs `FAILED` or is ignored; size them for the games in `games\` |
 | `KIatStubHitReason` -9999, `KHostExitLeave` -9001 | `iatfill.h`, `lhgui.cpp` | old leave codes the host invents; they must not collide with Symbian error codes |
 

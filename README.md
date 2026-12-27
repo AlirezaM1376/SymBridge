@@ -124,7 +124,7 @@ your phone yourself. Symbian S60 v1/v2 games archives are available online, one 
 | `show_fps` | `1` shows an FPS counter |
 | `max_fps` | `0` = unlimited; `30`..`50` slows down games with no timing of their own |
 | `softkey_left_cmd`, `softkey_right_cmd` | command id sent to the game when a softkey is released (`0` = unused) |
-| `logging` | `0` short log file, almost nothing, `1` writes basic logs (default),  `2` detailed log: crash flight recorder, flush every line (slower) |
+| `logging` | `0` short log file, almost nothing, `1` writes basic logs (default),  `2` detailed log: crash flight recorder, flush every line and a PC sampler (slower) |
 
 Facts about a *game* (screen size, stack size, how it is stopped and more) live in profiles, not in `configs.cfg`:
 `c:\system\apps\symbridge\profiles\default.prf` and `<UID3>.prf`, installed by the SIS from [`profiles/`](profiles/).
